@@ -1,6 +1,3 @@
-
-/// input de una carriola. 
-
 public interface IStrollerInput
 {
     //Giro: -1 = izquierda, 0 = recto, 1 = derecha.

@@ -1,11 +1,14 @@
+
+
 using UnityEngine;
 
-
-// Devuelve la carriola a su posición inicial en tres casos:
-// 1) El jugador pulsa R.
-// 2) Se atora: acelera pero casi no se mueve durante varios segundos.
-// 3) Se cae del mapa.
-
+/// <summary>
+/// Devuelve la carriola a su posición inicial en tres casos:
+///   1) El jugador pulsa R.
+///   2) Se atora: acelera pero casi no se mueve durante varios segundos.
+///   3) Se cae del mapa.
+/// La posición inicial es donde está la carriola al darle Play.
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class StrollerRespawn : MonoBehaviour
 {
@@ -39,7 +42,7 @@ public class StrollerRespawn : MonoBehaviour
         startRotation = transform.rotation;
     }
 
-    
+    // La pulsación se lee en Update para no perderla entre pasos de física.
     void Update()
     {
         bool held = input.Respawn;
@@ -60,8 +63,8 @@ public class StrollerRespawn : MonoBehaviour
 
     bool IsStuck(float dt)
     {
-        Vector3 velocity = rb.linearVelocity;
-        velocity.y = 0f;
+        // Velocidad total (con componente vertical): en la subida de un loop la velocidad horizontal puede ser ~0.
+        Vector3 velocity = rb.linearVelocity; // Unity 2022 o anterior: rb.velocity
 
         bool tryingToMove = Mathf.Abs(input.Throttle) > 0.1f;
         if (tryingToMove && velocity.magnitude < stuckSpeed)
