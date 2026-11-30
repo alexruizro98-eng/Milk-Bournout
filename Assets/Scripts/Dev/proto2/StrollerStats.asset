@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StrollerStats
   maxForwardSpeed: 30
   maxReverseSpeed: 20
-  acceleration: 30
+  acceleration: 35
   accelerationCurve:
     serializedVersion: 2
     m_Curve:
