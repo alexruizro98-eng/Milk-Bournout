@@ -1,17 +1,15 @@
+using System;
 using UnityEngine;
 
 public class FinishLine : MonoBehaviour
 {
-    [SerializeField] private LapManager lapManager;
+    public event Action PlayerFinished;
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("Player"))
-            return;
-
-        if (!lapManager.CanCompleteLap())
-            return;
-
-        lapManager.CompleteLap();
+        if (other.CompareTag("Player"))
+        {
+            PlayerFinished?.Invoke();
+        }
     }
 }

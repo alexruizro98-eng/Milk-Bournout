@@ -3,21 +3,21 @@ using UnityEngine;
 public class RaceController : MonoBehaviour
 {
     [SerializeField] private CountdownTimer countdownTimer;
-    [SerializeField] private LapManager lapManager;
-    [SerializeField] private ResultsScreen resultScreen;
+    [SerializeField] private FinishLine finishLine;
+    [SerializeField] private ResultsScreen resultsScreen;
 
     private bool raceEnded;
 
     private void Awake()
     {
         countdownTimer.TimeExpired += OnTimeExpired;
-        lapManager.RaceCompleted += OnRaceCompleted;
+        finishLine.PlayerFinished += OnPlayerFinished;
     }
 
     private void OnDestroy()
     {
         countdownTimer.TimeExpired -= OnTimeExpired;
-        lapManager.RaceCompleted -= OnRaceCompleted;
+        finishLine.PlayerFinished -= OnPlayerFinished;
     }
 
     private void OnTimeExpired()
@@ -25,7 +25,7 @@ public class RaceController : MonoBehaviour
         EndRace();
     }
 
-    private void OnRaceCompleted()
+    private void OnPlayerFinished()
     {
         EndRace();
     }
@@ -39,8 +39,6 @@ public class RaceController : MonoBehaviour
 
         countdownTimer.StopTimer();
 
-        resultScreen.Show();
-
-        Debug.Log("Carrera finalizada");
+        resultsScreen.Show();
     }
 }
