@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 611e438ed5241b6428a0def999c30e8a, type: 3}
   m_Name: StrollerStats
   m_EditorClassIdentifier: Assembly-CSharp::StrollerStats
-  maxForwardSpeed: 120
+  maxForwardSpeed: 30
   maxReverseSpeed: 20
-  acceleration: 40
+  acceleration: 35
   accelerationCurve:
     serializedVersion: 2
     m_Curve:
@@ -67,7 +67,7 @@ MonoBehaviour:
   steepNormalY: 0.5
   steepMinSpeed: 10
   turboMultiplier: 2
-  turboAccessDuration: 10
-  turboDuration: 1
+  turboAccessDuration: 15
+  turboDuration: 5
   turboCooldown: 3
   turboAcceleration: 40

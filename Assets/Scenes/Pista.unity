@@ -955,6 +955,18 @@ PrefabInstance:
       value: CarritoDos 1
       objectReference: {fileID: 0}
     - target: {fileID: 3320601484919426264, guid: 30a6e89532d2aa04eb38a6a0096fe9fd, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 50.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3320601484919426264, guid: 30a6e89532d2aa04eb38a6a0096fe9fd, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 3320601484919426264, guid: 30a6e89532d2aa04eb38a6a0096fe9fd, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 3320601484919426264, guid: 30a6e89532d2aa04eb38a6a0096fe9fd, type: 3}
       propertyPath: m_LocalPosition.x
       value: -182.9714
       objectReference: {fileID: 0}
