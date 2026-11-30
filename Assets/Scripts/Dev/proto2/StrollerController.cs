@@ -1,6 +1,9 @@
 using UnityEngine;
 
-// Carriola arcade: adelante, atrás, giro, aceleración con curva, derrape y salto.
+
+// Carriola arcade: adelante, atrás, giro, aceleración con curva, derrape, salto y turbo.
+// Funciona en zonas planas y también sobre rampas, paredes y loops: se pega a la superficie
+//que tiene debajo, se inclina para seguirla y avanza sobre ella.
 
 [RequireComponent(typeof(Rigidbody))]
 public class StrollerController : MonoBehaviour
@@ -9,14 +12,17 @@ public class StrollerController : MonoBehaviour
 
     [Header("Suelo")]
     [SerializeField] LayerMask groundMask = ~0;
-    [Tooltip("Distancia del pivote al suelo + un margen.")]
-    [SerializeField] float groundCheckDistance = 0.6f;
+    [Tooltip("Margen extra (m) bajo el collider para detectar la superficie. La distancia total se calcula sola según el tamaño del collider.")]
+    [SerializeField] float groundCheckMargin = 0.3f;
 
+    float groundCheckDistance;
     Rigidbody rb;
     IStrollerInput input;
 
     float forwardSpeed;
     bool grounded;
+    Vector3 groundNormal = Vector3.up;
+    float timeSinceGround;
     bool jumpRequested;
     bool prevJumpHeld;
     bool drifting;
@@ -30,8 +36,18 @@ public class StrollerController : MonoBehaviour
     //true mientras el jugador puede usar el turbo (recogió el item y no se acabó el tiempo).
     public bool HasTurboAccess => turboAccessTimer > 0f;
 
-    /// Segundos restantes de permiso de turbo. Útil para el HUD.
+    //Segundos restantes de permiso de turbo. Útil para el HUD.
     public float TurboAccessRemaining => Mathf.Max(0f, turboAccessTimer);
+
+    // Estado de solo lectura para animación, cámara, audio y HUD 
+    //Velocidad con signo en el eje de avance (negativa = reversa).
+
+    public float ForwardSpeed => forwardSpeed;
+    public bool IsGrounded => grounded;
+    public bool IsDrifting => drifting;
+
+    //-1 = derrapa a la izquierda, 1 = a la derecha, 0 = no derrapa.
+    public float DriftDirection => drifting ? driftDirection : 0f;
 
     //Lo llama el item: habilita la tecla de turbo durante turboAccessDuration segundos.
     public void GrantTurbo()
@@ -39,23 +55,46 @@ public class StrollerController : MonoBehaviour
         turboAccessTimer = stats.turboAccessDuration;
     }
 
+    //Limpia el estado de movimiento (lo usa StrollerRespawn al reaparecer).
     public void ResetMotion()
     {
         forwardSpeed = 0f;
         drifting = false;
         turboTimer = 0f;
         jumpRequested = false;
+        groundNormal = Vector3.up;
+        timeSinceGround = 10f;
     }
-
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        rb.useGravity = false; // la gravedad (y la adherencia a superficies) las aplicamos nosotros
+        rb.constraints = RigidbodyConstraints.None;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+
         input = GetComponent<IStrollerInput>();
+        CacheGroundCheckDistance();
     }
 
-    // El salto se lee en Update para no perder pulsaciones cortas entre pasos de física.
+    // Mide desde el pivote hasta la base de los colliders, así funciona con cubo, esfera o cualquier forma y escala.
+    void CacheGroundCheckDistance()
+    {
+        Bounds bounds = default;
+        bool found = false;
+        foreach (Collider c in GetComponentsInChildren<Collider>())
+        {
+            if (c.isTrigger) continue;
+            if (!found) { bounds = c.bounds; found = true; }
+            else bounds.Encapsulate(c.bounds);
+        }
+
+        float pivotToBottom = found ? Mathf.Max(0.1f, rb.position.y - bounds.min.y) : 0.5f;
+        groundCheckDistance = pivotToBottom + groundCheckMargin;
+    }
+
+    // Salto y turbo se leen en Update para no perder pulsaciones cortas entre pasos de física.
     void Update()
     {
         bool jumpHeld = input.Jump;
@@ -71,9 +110,7 @@ public class StrollerController : MonoBehaviour
     {
         float dt = Time.fixedDeltaTime;
 
-        grounded = Physics.Raycast(rb.position, Vector3.down, groundCheckDistance,
-                                   groundMask, QueryTriggerInteraction.Ignore);
-
+        CheckGround(dt);
         UpdateDrift();
         UpdateTurbo(dt);
 
@@ -81,22 +118,62 @@ public class StrollerController : MonoBehaviour
 
         if (grounded)
             velocity = GroundMovement(velocity, dt);
-        else
-            rb.AddForce(Physics.gravity * (stats.gravityMultiplier - 1f), ForceMode.Acceleration);
 
-        if (jumpRequested && grounded && velocity.y <= 0.1f)
-            velocity.y = stats.jumpVelocity;
+        // Salto: impulso en la dirección de la normal de la superficie (en suelo plano = hacia arriba).
+        if (jumpRequested && grounded)
+        {
+            float normalSpeed = Vector3.Dot(velocity, groundNormal);
+            if (normalSpeed <= 0.1f)
+                velocity += groundNormal * (stats.jumpVelocity - normalSpeed);
+        }
         jumpRequested = false;
 
+        // Sobre una superficie: adherencia hacia ella (suelo, pared o techo).
+        // En el aire, o justo al saltar: gravedad normal del mundo.
+
+        bool leavingSurface = grounded && Vector3.Dot(velocity, groundNormal) > 0.5f;
+        if (grounded && !leavingSurface)
+            velocity -= groundNormal * (stats.surfaceAdhesion * dt);
+        else
+            velocity += Physics.gravity * (stats.gravityMultiplier * dt);
+
         rb.linearVelocity = velocity;
-        Steer();
+        SteerAndAlign(dt);
     }
 
-    // Aceleración con curva y agarre lateral.
+    // Detecta la superficie que hay bajo la carriola (según SU abajo, no el del mundo).
+    void CheckGround(float dt)
+    {
+        Vector3 down = rb.rotation * Vector3.down;
+
+        if (Physics.Raycast(rb.position, down, out RaycastHit hit, groundCheckDistance,
+                            groundMask, QueryTriggerInteraction.Ignore))
+        {
+            // Normal suavizada: evita temblor en mallas facetadas (rampas curvas).
+            groundNormal = grounded
+                ? Vector3.Slerp(groundNormal, hit.normal, Mathf.Clamp01(stats.normalSmoothing * dt)).normalized
+                : hit.normal;
+            timeSinceGround = 0f;
+        }
+        else
+        {
+            timeSinceGround += dt;
+        }
+
+        grounded = timeSinceGround <= stats.groundGraceTime;
+        if (!grounded) groundNormal = Vector3.up;
+    }
+
+    // Aceleración con curva y agarre lateral, sobre el plano de la superficie.
     Vector3 GroundMovement(Vector3 velocity, float dt)
     {
-        forwardSpeed = Vector3.Dot(velocity, transform.forward);
-        float lateralSpeed = Vector3.Dot(velocity, transform.right);
+        Quaternion rotation = rb.rotation;
+        Vector3 fwd = Vector3.ProjectOnPlane(rotation * Vector3.forward, groundNormal).normalized;
+        Vector3 right = Vector3.Cross(groundNormal, fwd);
+
+        forwardSpeed = Vector3.Dot(velocity, fwd);
+        float lateralSpeed = Vector3.Dot(velocity, right);
+        float normalSpeed = Vector3.Dot(velocity, groundNormal);
 
         float throttle = input.Throttle;
         bool turbo = turboTimer > 0f && throttle >= 0f;
@@ -105,11 +182,18 @@ public class StrollerController : MonoBehaviour
         float target = throttle >= 0f
             ? throttle * maxForward
             : throttle * stats.maxReverseSpeed;
-        if (turbo) target = maxForward; // el turbo empuja aunque no acelere
+        if (turbo) target = maxForward; // el turbo empuja aunque no aceleres
+
+        // En paredes y techos nunca te quedas parado: hay una velocidad mínima hacia adelante.
+        bool steep = groundNormal.y < stats.steepNormalY;
+        bool forced = steep && !turbo && target < stats.steepMinSpeed;
+        if (forced) target = stats.steepMinSpeed;
 
         float rate;
         if (turbo)
             rate = stats.turboAcceleration;
+        else if (forced)
+            rate = stats.acceleration;
         else if (Mathf.Approximately(throttle, 0f))
             rate = stats.coastDeceleration;
         else if (Mathf.Abs(forwardSpeed) > 0.1f && Mathf.Sign(throttle) != Mathf.Sign(forwardSpeed))
@@ -123,9 +207,9 @@ public class StrollerController : MonoBehaviour
         float grip = drifting ? stats.driftGrip : stats.lateralGrip;
         lateralSpeed = Mathf.MoveTowards(lateralSpeed, 0f, grip * dt);
 
-        return transform.forward * forwardSpeed
-             + transform.right * lateralSpeed
-             + Vector3.up * velocity.y;
+        return fwd * forwardSpeed
+             + right * lateralSpeed
+             + groundNormal * normalSpeed;
     }
 
     void UpdateDrift()
@@ -161,7 +245,9 @@ public class StrollerController : MonoBehaviour
         turboRequested = false;
     }
 
-    void Steer()
+    // Gira (volante) e inclina la carriola para seguir la superficie.
+    // La rotación se aplica como velocidad angular, así la física siempre respeta el resultado.
+    void SteerAndAlign(float dt)
     {
         float steer = input.Steer;
 
@@ -174,8 +260,28 @@ public class StrollerController : MonoBehaviour
 
         float speedFactor = Mathf.Clamp01(Mathf.Abs(forwardSpeed) / stats.fullTurnSpeed);
         float reverseSign = forwardSpeed >= 0f ? 1f : -1f;
-        float yawRate = steer * stats.turnSpeed * speedFactor * reverseSign; // grados/seg
+        float yawDegrees = steer * stats.turnSpeed * speedFactor * reverseSign * dt; // giro de este paso
 
-        rb.angularVelocity = Vector3.up * (yawRate * Mathf.Deg2Rad);
+        Quaternion current = rb.rotation;
+
+        // 1) Inclinación: el "arriba" de la carriola se acerca a la normal de la superficie
+        //    (en el aire, se endereza hacia el arriba del mundo).
+
+        Vector3 targetUp = grounded ? groundNormal : Vector3.up;
+        float alignSpeed = grounded ? stats.groundAlignSpeed : stats.airAlignSpeed;
+        Quaternion aligned = Quaternion.FromToRotation(current * Vector3.up, targetUp) * current;
+        Quaternion target = Quaternion.Slerp(current, aligned, Mathf.Clamp01(alignSpeed * dt));
+
+        // 2) Giro del volante alrededor de su propio eje "arriba" (no del eje Y del mundo).
+        target = Quaternion.AngleAxis(yawDegrees, target * Vector3.up) * target;
+
+        // 3) Velocidad angular necesaria para llegar a esa rotación en este paso.
+        Quaternion delta = target * Quaternion.Inverse(current);
+        delta.ToAngleAxis(out float angle, out Vector3 axis);
+        if (angle > 180f) angle -= 360f;
+
+        rb.angularVelocity = Mathf.Abs(angle) > 0.001f
+            ? axis * (angle * Mathf.Deg2Rad / dt)
+            : Vector3.zero;
     }
 }
