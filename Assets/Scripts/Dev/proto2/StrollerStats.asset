@@ -66,7 +66,7 @@ MonoBehaviour:
   airAlignSpeed: 3
   steepNormalY: 0.5
   steepMinSpeed: 10
-  turboMultiplier: 1.5
+  turboMultiplier: 2
   turboAccessDuration: 10
   turboDuration: 1
   turboCooldown: 3
