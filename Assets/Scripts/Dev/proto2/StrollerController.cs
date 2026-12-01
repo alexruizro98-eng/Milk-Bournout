@@ -15,6 +15,7 @@ public class StrollerController : MonoBehaviour
     [Tooltip("Margen extra (m) bajo el collider para detectar la superficie. La distancia total se calcula sola según el tamaño del collider.")]
     [SerializeField] float groundCheckMargin = 0.3f;
 
+
     float groundCheckDistance;
     Rigidbody rb;
     IStrollerInput input;
@@ -46,6 +47,10 @@ public class StrollerController : MonoBehaviour
     public bool IsGrounded => grounded;
     public bool IsDrifting => drifting;
 
+    [Header("Respawn")]
+    [SerializeField] float respawnHintDelay = 1.5f;
+
+    public bool NeedsRespawn => timeSinceGround > respawnHintDelay;
     //-1 = derrapa a la izquierda, 1 = a la derecha, 0 = no derrapa.
     public float DriftDirection => drifting ? driftDirection : 0f;
 
