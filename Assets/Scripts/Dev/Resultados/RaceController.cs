@@ -27,7 +27,16 @@ public class RaceController : MonoBehaviour
 
     private void OnRaceCompleted()
     {
-        EndRace();
+        if (raceEnded)
+        return;
+
+    raceEnded = true;
+
+    countdownTimer.StopTimer();
+
+    resultScreen.ShowLapsCompleted();
+
+    Debug.Log("¡Completaste las 3 vueltas!");
     }
 
     private void EndRace()
