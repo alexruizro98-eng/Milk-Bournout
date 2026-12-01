@@ -38,4 +38,20 @@ public class CountdownTimer : MonoBehaviour
     {
         isRunning = false;
     }
+
+    public void RemoveTime(float seconds)
+    {
+        if (!isRunning)
+            return;
+
+        currentTime -= seconds;
+
+        if (currentTime <= 0f)
+        {
+            currentTime = 0f;
+            isRunning = false;
+
+            TimeExpired?.Invoke();
+        }
+    }
 }
