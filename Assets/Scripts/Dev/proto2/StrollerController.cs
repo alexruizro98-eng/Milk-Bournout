@@ -47,10 +47,6 @@ public class StrollerController : MonoBehaviour
     public bool IsGrounded => grounded;
     public bool IsDrifting => drifting;
 
-    [Header("Respawn")]
-    [SerializeField] float respawnHintDelay = 1.5f;
-
-    public bool NeedsRespawn => timeSinceGround > respawnHintDelay;
     //-1 = derrapa a la izquierda, 1 = a la derecha, 0 = no derrapa.
     public float DriftDirection => drifting ? driftDirection : 0f;
 
