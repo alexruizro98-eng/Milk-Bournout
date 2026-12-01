@@ -4,7 +4,7 @@ public class RaceController : MonoBehaviour
 {
     [SerializeField] private CountdownTimer countdownTimer;
     [SerializeField] private LapManager lapManager;
-    [SerializeField] private ResultScreen resultScreen;
+    [SerializeField] private ResultsScreen resultScreen;
 
     private bool raceEnded;
 
