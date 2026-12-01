@@ -2907,8 +2907,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8a288eeabe45774cbe268fc96a91806, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrollerImpact
-  minImpactSpeed: 6
-  speedPerExtraBaby: 6
+  minImpactSpeed: 10
+  speedPerExtraBaby: 10
   surfaceContactDot: 0.6
 --- !u!114 &919132148331895388
 MonoBehaviour:
