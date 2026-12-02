@@ -25068,8 +25068,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.014581931
-  m_Center: {x: -6.137599e-11, y: 0.014558083, z: -0.0064919493}
+  m_Radius: 0.017012099
+  m_Center: {x: -1.5883961e-10, y: 0.012127915, z: -0.006491941}
 --- !u!33 &1170600632648486003
 MeshFilter:
   m_ObjectHideFlags: 0
