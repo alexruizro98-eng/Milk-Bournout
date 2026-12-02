@@ -1,2 +1,20 @@
 fileFormatVersion: 2
 guid: b9f29e6a158fb8b4495482f84c62852d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - imagenCountdown: {instanceID: 0}
+  - controlJugador: {instanceID: 0}
+  - Numero3: {instanceID: 0}
+  - Numero2: {instanceID: 0}
+  - Numero1: {instanceID: 0}
+  - ImagenInicia: {instanceID: 0}
+  - audioSource: {instanceID: 0}
+  - beepClip: {fileID: 8300000, guid: 2642750f0ff2f2649a27dd0a196eb25c, type: 3}
+  - startClip: {fileID: 8300000, guid: 5c139a4dd3ca86a4f8173d33a47b6a9a, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
