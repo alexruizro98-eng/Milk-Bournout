@@ -1,9 +1,20 @@
+using System.Collections;
 using UnityEngine;
 
 public class BabyBadPickup : MonoBehaviour
 {
     [SerializeField] private float timePenalty = 30f;
     [SerializeField] private CountdownTimer countdownTimer;
+    [SerializeField] private float respawnTime = 5f;
+
+    private Collider itemCollider;
+    private Renderer[] renderers;
+
+    private void Awake()
+    {
+        itemCollider = GetComponent<Collider>();
+        renderers = GetComponentsInChildren<Renderer>();
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -12,6 +23,21 @@ public class BabyBadPickup : MonoBehaviour
 
         countdownTimer.RemoveTime(timePenalty);
 
-        Destroy(gameObject);
+        StartCoroutine(RespawnRoutine());
+    }
+
+    private IEnumerator RespawnRoutine()
+    {
+        itemCollider.enabled = false;
+
+        foreach (Renderer r in renderers)
+            r.enabled = false;
+
+        yield return new WaitForSeconds(respawnTime);
+
+        foreach (Renderer r in renderers)
+            r.enabled = true;
+
+        itemCollider.enabled = true;
     }
 }
