@@ -51,7 +51,7 @@ public class VehicleAudioController : MonoBehaviour
         {
             if (motorSource != null && motorSource.isPlaying) motorSource.Stop();
             if (motorSource != null) motorSource.pitch = 1.0f;
-            if (idleSource != null) idleSource.volume = 0.6f;
+            if (idleSource != null) idleSource.volume = 0.4f;
         }
 
         // 2. Salto
