@@ -1,13 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// Un bebé. Tiene tres estados:
-///   Waiting = esperando en la pista (solo se ve su zona de recogida).
-///   Riding  = a bordo de una carriola, sentado en un asiento y sin física.
-///   Ejected = expulsado: objeto con física que rueda y puede recogerse de nuevo.
-/// No decide cuándo se sube o se cae: eso lo hace StrollerPassengers.
-/// </summary>
+
+// Un bebé. Tiene tres estados:
+//   Waiting = esperando en la pista (solo se ve su zona de recogida).
+//  Riding  = a bordo de una carriola, sentado en un asiento y sin física.
+//   Ejected = expulsado: objeto con física que rueda y puede recogerse de nuevo.
+// No decide cuándo se sube o se cae: eso lo hace StrollerPassengers.
+ 
 [RequireComponent(typeof(Rigidbody))]
 public class Baby : MonoBehaviour
 {
@@ -31,7 +31,7 @@ public class Baby : MonoBehaviour
     public BabyDefinition Definition => definition;
     public State CurrentState => state;
 
-    /// <summary>true si una carriola puede recogerlo ahora mismo.</summary>
+    //true si una carriola puede recogerlo ahora mismo.
     public bool CanBePickedUp =>
         state == State.Waiting || (state == State.Ejected && Time.time >= pickupAllowedTime);
 
@@ -64,7 +64,7 @@ public class Baby : MonoBehaviour
             Destroy(gameObject);
     }
 
-    /// <summary>La carriola lo sube a un asiento (con un saltito).</summary>
+    //La carriola lo sube a un asiento (con un saltito).
     public void BoardSeat(Transform seat, float travelTime)
     {
         StopAllCoroutines();
@@ -72,7 +72,7 @@ public class Baby : MonoBehaviour
 
         if (!rb.isKinematic)
         {
-            rb.linearVelocity = Vector3.zero; // Unity 2022 o anterior: rb.velocity
+            rb.linearVelocity = Vector3.zero; 
             rb.angularVelocity = Vector3.zero;
         }
         rb.isKinematic = true;
@@ -80,6 +80,7 @@ public class Baby : MonoBehaviour
 
         // A bordo no puede interactuar con NADA: sin colliders activos y sin detección de colisiones.
         // Si algún collider suyo siguiera activo dentro de la carriola, la empujaría hacia arriba (levitaría).
+
         SetColliders(solid: false, trigger: false);
         rb.detectCollisions = false;
 
@@ -88,7 +89,7 @@ public class Baby : MonoBehaviour
         StartCoroutine(MoveToSeat(seat, travelTime));
     }
 
-    /// <summary>Sale expulsado con la velocidad dada. No colisiona con la carriola de la que salió.</summary>
+    //Sale expulsado con la velocidad dada. No colisiona con la carriola de la que salió.
     public void Eject(Vector3 velocity, Collider[] strollerColliders, float pickupDelay, float lifetime)
     {
         StopAllCoroutines();

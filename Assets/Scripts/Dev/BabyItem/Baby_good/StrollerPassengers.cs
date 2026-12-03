@@ -84,7 +84,7 @@ public class StrollerPassengers : MonoBehaviour
         return true;
     }
 
-    //
+   
     // Expulsa hasta 'count' bebés (el último en subir sale primero).
     // 'direction' es hacia dónde salen disparados (ej. la dirección del golpe); si es cero, salen de lado al azar.
     // Devuelve cuántos salieron. Tras perder alguno hay unos segundos de invulnerabilidad.
