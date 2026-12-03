@@ -1,25 +1,19 @@
 using System.Collections;
 using UnityEngine;
 
-
-// Un bebé. Tiene tres estados:
-// Waiting = esperando en la pista (solo se ve su zona de recogida).
-// Riding  = a bordo de una carriola, sentado en un asiento y sin física.
-// Ejected = expulsado: objeto con física que rueda y puede recogerse de nuevo.
-// No decide cuándo se sube o se cae: eso lo hace StrollerPassengers.
-
+/// <summary>
+/// Un bebé. Tiene tres estados:
+///   Waiting = esperando en la pista (solo se ve su zona de recogida).
+///   Riding  = a bordo de una carriola, sentado en un asiento y sin física.
+///   Ejected = expulsado: objeto con física que rueda y puede recogerse de nuevo.
+/// No decide cuándo se sube o se cae: eso lo hace StrollerPassengers.
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class Baby : MonoBehaviour
 {
     public enum State { Waiting, Riding, Ejected }
 
     [SerializeField] BabyDefinition definition;
-
-    [Header("Colliders")]
-    [Tooltip("Collider sólido (NO trigger). Hace que ruede por el suelo cuando sale expulsado.")]
-    [SerializeField] Collider solidCollider;
-    [Tooltip("Collider trigger, más grande. Es la zona donde la carriola lo recoge.")]
-    [SerializeField] Collider pickupTrigger;
 
     [Header("Animación")]
     [Tooltip("Altura del saltito al subirse al asiento (m).")]
@@ -28,6 +22,7 @@ public class Baby : MonoBehaviour
     [SerializeField] float ejectedSpin = 3f;
 
     Rigidbody rb;
+    Collider[] colliders; // TODOS los colliders del bebé y sus hijos: los sólidos y los triggers
     State state = State.Waiting;
     float pickupAllowedTime;
     float despawnTime;
@@ -36,31 +31,29 @@ public class Baby : MonoBehaviour
     public BabyDefinition Definition => definition;
     public State CurrentState => state;
 
-    //true si una carriola puede recogerlo ahora mismo.
+    /// <summary>true si una carriola puede recogerlo ahora mismo.</summary>
     public bool CanBePickedUp =>
         state == State.Waiting || (state == State.Ejected && Time.time >= pickupAllowedTime);
-
-    // Al agregar el script en el editor, busca los colliders solo.
-    void Reset()
-    {
-        foreach (Collider c in GetComponentsInChildren<Collider>())
-        {
-            if (c.isTrigger && pickupTrigger == null) pickupTrigger = c;
-            else if (!c.isTrigger && solidCollider == null) solidCollider = c;
-        }
-    }
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         baseWorldScale = transform.lossyScale;
+        colliders = GetComponentsInChildren<Collider>(true);
 
-        if (solidCollider == null || pickupTrigger == null)
-            Debug.LogWarning($"{name}: asigna 'Solid Collider' y 'Pickup Trigger' en el componente Baby.", this);
+        bool hasSolid = false, hasTrigger = false;
+        foreach (Collider c in colliders)
+        {
+            if (c.isTrigger) hasTrigger = true;
+            else hasSolid = true;
+        }
+        if (!hasSolid || !hasTrigger)
+            Debug.LogWarning($"{name}: el bebé necesita un collider sólido (para rodar al caer) y un collider con 'Is Trigger' (zona de recogida).", this);
 
         // Estado inicial: esperando en la pista.
         state = State.Waiting;
         rb.isKinematic = true;
+        rb.detectCollisions = true;
         SetColliders(solid: false, trigger: true);
     }
 
@@ -71,7 +64,7 @@ public class Baby : MonoBehaviour
             Destroy(gameObject);
     }
 
-    //La carriola lo sube a un asiento (con un saltito).
+    /// <summary>La carriola lo sube a un asiento (con un saltito).</summary>
     public void BoardSeat(Transform seat, float travelTime)
     {
         StopAllCoroutines();
@@ -79,19 +72,23 @@ public class Baby : MonoBehaviour
 
         if (!rb.isKinematic)
         {
-            rb.linearVelocity = Vector3.zero; 
+            rb.linearVelocity = Vector3.zero; // Unity 2022 o anterior: rb.velocity
             rb.angularVelocity = Vector3.zero;
         }
         rb.isKinematic = true;
         rb.interpolation = RigidbodyInterpolation.None;
+
+        // A bordo no puede interactuar con NADA: sin colliders activos y sin detección de colisiones.
+        // Si algún collider suyo siguiera activo dentro de la carriola, la empujaría hacia arriba (levitaría).
         SetColliders(solid: false, trigger: false);
+        rb.detectCollisions = false;
 
         transform.SetParent(seat, true);
         transform.localScale = LocalScaleUnder(seat); // no confiar en el escalado automático de SetParent
         StartCoroutine(MoveToSeat(seat, travelTime));
     }
 
-    //Sale expulsado con la velocidad dada. No colisiona con la carriola de la que salió.
+    /// <summary>Sale expulsado con la velocidad dada. No colisiona con la carriola de la que salió.</summary>
     public void Eject(Vector3 velocity, Collider[] strollerColliders, float pickupDelay, float lifetime)
     {
         StopAllCoroutines();
@@ -104,10 +101,17 @@ public class Baby : MonoBehaviour
         transform.SetPositionAndRotation(worldPosition, worldRotation);
         transform.localScale = baseWorldScale;
 
+        rb.detectCollisions = true;
         SetColliders(solid: true, trigger: true);
-        if (solidCollider != null)
-            foreach (Collider c in strollerColliders)
-                Physics.IgnoreCollision(solidCollider, c, true);
+
+        // Ningún collider sólido del bebé choca con la carriola de la que salió
+        // (así no puede quedar encima de él, ni empujarla ni sostenerla en el aire).
+        foreach (Collider baby in colliders)
+        {
+            if (baby.isTrigger) continue;
+            foreach (Collider stroller in strollerColliders)
+                Physics.IgnoreCollision(baby, stroller, true);
+        }
 
         rb.isKinematic = false;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
@@ -149,9 +153,10 @@ public class Baby : MonoBehaviour
             Mathf.Approximately(p.z, 0f) ? baseWorldScale.z : baseWorldScale.z / p.z);
     }
 
+    // Activa o desactiva TODOS los colliders del bebé: los triggers por un lado y los sólidos por otro.
     void SetColliders(bool solid, bool trigger)
     {
-        if (solidCollider != null) solidCollider.enabled = solid;
-        if (pickupTrigger != null) pickupTrigger.enabled = trigger;
+        foreach (Collider c in colliders)
+            c.enabled = c.isTrigger ? trigger : solid;
     }
 }

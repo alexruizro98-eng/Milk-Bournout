@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barrier_Block (35)
       objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.76771235
@@ -249,6 +253,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (49)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -314,6 +322,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (77)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -413,7 +425,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 17958166}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Guardrails
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -466,6 +478,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -580,6 +596,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -729,6 +749,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (36)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -899,8 +923,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baby
   definition: {fileID: 11400000, guid: b93742eefd767dd48a8ec897d28447aa, type: 2}
-  solidCollider: {fileID: 49534787}
-  pickupTrigger: {fileID: 49534786}
   boardHopHeight: 1
   ejectedSpin: 3
 --- !u!135 &49534786
@@ -1042,6 +1064,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (21)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1062,6 +1088,8 @@ GameObject:
   m_Component:
   - component: {fileID: 59243362}
   - component: {fileID: 59243361}
+  - component: {fileID: 59243364}
+  - component: {fileID: 59243363}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1099,6 +1127,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &59243363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59243360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32dcae1284c4689439d6ec813e68c794, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOverManager
+  rescueTimer: {fileID: 59243364}
+  disableOnDefeat:
+  - {fileID: 1659903251392294145}
+--- !u!114 &59243364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59243360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adb5fe156002d00419cef8758c208aea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BabyRescueTimer
+  passengers: {fileID: 8776218397433488732}
+  rescueSeconds: 10
 --- !u!1001 &67911414
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1150,6 +1207,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1212,6 +1273,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1340,6 +1405,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (39)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1531,6 +1600,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (67)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1654,6 +1727,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (66)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1719,6 +1796,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (61)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1848,6 +1929,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (25)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1909,6 +1994,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1976,6 +2065,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (43)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2036,6 +2129,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (73)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2098,6 +2195,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2227,6 +2328,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2293,6 +2398,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (43)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2309,6 +2418,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (48)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -2423,6 +2536,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (27)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2552,6 +2669,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (72)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2613,6 +2734,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2680,6 +2805,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (68)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2745,6 +2874,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (69)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2816,6 +2949,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (55)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2893,6 +3030,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (52)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2914,6 +3055,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (49)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -3024,6 +3169,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (23)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3158,6 +3307,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (63)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3179,6 +3332,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (43)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -3294,6 +3451,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3369,6 +3530,143 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 635a4505454924ad7a538cdbf57b320b, type: 3}
+--- !u!1 &219488278
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 219488279}
+  - component: {fileID: 219488281}
+  - component: {fileID: 219488280}
+  m_Layer: 5
+  m_Name: Off_track_prompt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &219488279
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219488278}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.29857877, y: 0.4829201, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1510007865}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -8, y: 5}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &219488280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219488278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "Presiona R para regresar a la pista \n"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 40
+  m_fontSizeBase: 40
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: -434.65582, y: -71.43318, z: -482.09735, w: -90.49025}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &219488281
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219488278}
+  m_CullTransparentMesh: 1
 --- !u!1 &222756859
 GameObject:
   m_ObjectHideFlags: 0
@@ -3494,6 +3792,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3515,6 +3817,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (41)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -3630,6 +3936,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3716,6 +4026,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (33)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -3835,6 +4149,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (60)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3856,6 +4174,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -4038,6 +4360,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4057,7 +4383,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 288653200}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fence Straight line 6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4102,6 +4428,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (46)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -4170,7 +4500,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 293368061}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fence Straight line 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4445,6 +4775,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (36)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4466,6 +4800,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -4648,6 +4986,143 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3260816705125323342, guid: b67cbbb68245b45b5986e810a40c014f, type: 3}
   m_PrefabInstance: {fileID: 323766490}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &362365240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 362365241}
+  - component: {fileID: 362365243}
+  - component: {fileID: 362365242}
+  m_Layer: 5
+  m_Name: Rescue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &362365241
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362365240}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 757625081}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &362365242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362365240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\xA1Recoge un bebe!"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 36
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: -76.877014, y: -77.87537, z: -41.93286, w: -77.87537}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &362365243
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362365240}
+  m_CullTransparentMesh: 1
 --- !u!4 &366873845 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 807916628511557348, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
@@ -4704,6 +5179,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4766,6 +5245,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4843,6 +5326,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (45)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4909,6 +5396,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (79)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4971,6 +5462,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4992,6 +5487,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (19)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -5107,6 +5606,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5198,6 +5701,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (27)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -5317,6 +5824,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (38)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5377,6 +5888,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (22)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5502,6 +6017,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5523,6 +6042,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (50)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -5638,6 +6161,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (50)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5654,6 +6181,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -5773,6 +6304,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5839,6 +6374,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (46)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5860,6 +6399,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (32)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -6037,6 +6580,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6103,6 +6650,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (83)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6165,6 +6716,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6225,6 +6780,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (68)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6358,6 +6917,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (82)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6495,6 +7058,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (83)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6561,6 +7128,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (82)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6582,6 +7153,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -6697,6 +7272,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (45)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6713,6 +7292,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (42)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -6898,6 +7481,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (20)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6963,6 +7550,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (64)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7088,6 +7679,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7107,7 +7702,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 624956650}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Road limits
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7188,6 +7783,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7253,6 +7852,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (71)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7325,6 +7928,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (76)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7346,6 +7953,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (29)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -7465,6 +8076,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (57)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7531,6 +8146,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7557,6 +8176,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (34)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -7631,6 +8254,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (30)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -7807,6 +8434,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barrier_Block (22)
       objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.76771235
@@ -7925,6 +8556,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7990,6 +8625,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (60)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8057,6 +8696,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (53)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8123,6 +8766,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (59)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8188,6 +8835,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (47)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8352,6 +9003,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (76)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8373,6 +9028,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (44)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -8436,6 +9095,82 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
   m_PrefabInstance: {fileID: 755390763}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &757625080
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 757625081}
+  - component: {fileID: 757625083}
+  - component: {fileID: 757625082}
+  m_Layer: 5
+  m_Name: Panel_rescue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &757625081
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 757625080}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 362365241}
+  m_Father: {fileID: 2395114161894094818}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -16.40503, y: 367}
+  m_SizeDelta: {x: -1577.8011, y: -975.3438}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &757625082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 757625080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.19215688, g: 0.19215688, b: 0.19215688, a: 0.392}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &757625083
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 757625080}
+  m_CullTransparentMesh: 1
 --- !u!1 &758451665
 GameObject:
   m_ObjectHideFlags: 0
@@ -8445,7 +9180,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 758451666}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fence Straight line 5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8531,6 +9266,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8592,6 +9331,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8659,6 +9402,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (41)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8715,6 +9462,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8909,6 +9660,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (38)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8987,6 +9742,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -9111,6 +9870,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (65)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9172,6 +9935,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9239,6 +10006,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9301,6 +10072,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9322,6 +10097,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -9503,6 +10282,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (62)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9632,6 +10415,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9697,6 +10484,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9827,6 +10618,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9893,6 +10688,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9914,6 +10713,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (23)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -10033,6 +10836,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (74)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10052,7 +10859,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 885620853}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fence Straight line 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10265,6 +11072,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (36)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10330,6 +11141,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (74)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10397,6 +11212,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (47)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10453,6 +11272,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10597,7 +11420,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 926772983}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Temporal Obstacles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10750,6 +11573,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barrier_Block (47)
       objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.61109006
@@ -10864,6 +11691,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (30)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10883,7 +11714,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 945495693}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Roads Expansion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11033,6 +11864,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11099,6 +11934,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (59)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11164,6 +12003,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11236,6 +12079,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (51)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11292,6 +12139,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11359,6 +12210,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (81)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11420,6 +12275,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11487,6 +12346,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (80)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11548,6 +12411,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11611,6 +12478,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11672,6 +12543,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (22)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11738,6 +12613,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (75)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11906,6 +12785,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (44)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12039,6 +12922,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (65)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12105,6 +12992,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (56)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12170,6 +13061,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (34)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12254,6 +13149,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (37)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -12374,6 +13273,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12435,6 +13338,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12502,6 +13409,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (56)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12568,6 +13479,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (37)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12629,6 +13544,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (40)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12689,6 +13608,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (64)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12791,6 +13714,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12857,6 +13784,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12918,6 +13849,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12981,6 +13916,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13002,6 +13941,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -13122,6 +14065,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13183,6 +14130,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13246,6 +14197,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13267,6 +14222,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (45)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -13386,6 +14345,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (33)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13407,6 +14370,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (39)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -13591,6 +14558,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13653,6 +14624,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13714,6 +14689,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13786,6 +14765,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (39)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13846,6 +14829,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (72)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13914,6 +14901,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13980,6 +14971,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14001,6 +14996,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14183,6 +15182,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barrier_Block (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.76771235
@@ -14354,6 +15357,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14415,6 +15422,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14482,6 +15493,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (57)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14548,6 +15563,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (37)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14608,6 +15627,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (67)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14674,6 +15697,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14792,8 +15819,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baby
   definition: {fileID: 11400000, guid: b93742eefd767dd48a8ec897d28447aa, type: 2}
-  solidCollider: {fileID: 1281580063}
-  pickupTrigger: {fileID: 1281580062}
   boardHopHeight: 1
   ejectedSpin: 3
 --- !u!135 &1281580062
@@ -14935,6 +15960,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (54)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14991,6 +16020,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15058,6 +16091,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15119,6 +16156,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (69)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15138,7 +16179,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1308393733}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Guardrails Section B Inside
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15416,6 +16457,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (32)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15478,6 +16523,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15499,6 +16548,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (25)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -15618,6 +16671,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15791,6 +16848,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16048,6 +17109,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (21)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16114,6 +17179,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (58)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16179,6 +17248,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (48)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16368,6 +17441,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (42)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16424,6 +17501,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16597,6 +17678,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (80)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16663,6 +17748,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16723,6 +17812,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (49)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16786,6 +17879,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16843,6 +17940,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16862,7 +17963,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1408569476}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fence Straight line 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16947,6 +18048,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17008,6 +18113,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17074,6 +18183,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17346,6 +18459,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (50)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17413,6 +18530,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17479,6 +18600,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (54)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17540,6 +18665,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17607,6 +18736,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (53)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17664,6 +18797,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17683,7 +18820,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1481163314}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Guardrails Section B Outside
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17776,6 +18913,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17797,6 +18938,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -17917,6 +19062,82 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6457789366964652394, guid: 5e04bdf312e424f1e8f6dc3ec925926c, type: 3}
   m_PrefabInstance: {fileID: 1509833537}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1510007864
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1510007865}
+  - component: {fileID: 1510007867}
+  - component: {fileID: 1510007866}
+  m_Layer: 5
+  m_Name: Panel_R
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1510007865
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510007864}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 219488279}
+  m_Father: {fileID: 2395114161894094818}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -16.40503, y: 367}
+  m_SizeDelta: {x: -1577.8011, y: -975.3438}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1510007866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510007864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.19215688, g: 0.19215688, b: 0.19215688, a: 0.6745098}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1510007867
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510007864}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1510350153
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17972,6 +19193,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (77)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18034,6 +19259,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18101,6 +19330,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (46)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18157,6 +19390,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18223,6 +19460,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (62)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18370,6 +19611,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (28)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18432,6 +19677,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18493,6 +19742,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18564,6 +19817,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (70)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18701,6 +19958,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (63)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18772,6 +20033,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18837,6 +20102,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (73)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18966,6 +20235,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (66)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19027,6 +20300,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19156,6 +20433,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (78)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19177,6 +20458,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19330,8 +20615,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baby
   definition: {fileID: 11400000, guid: b93742eefd767dd48a8ec897d28447aa, type: 2}
-  solidCollider: {fileID: 1643521189}
-  pickupTrigger: {fileID: 1643521188}
   boardHopHeight: 1
   ejectedSpin: 3
 --- !u!135 &1643521188
@@ -19469,6 +20752,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19530,6 +20817,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19597,6 +20888,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (40)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19653,6 +20948,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19715,6 +21014,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19799,6 +21102,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (28)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -19922,6 +21229,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (58)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20050,6 +21361,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20177,8 +21492,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Baby
   definition: {fileID: 11400000, guid: b93742eefd767dd48a8ec897d28447aa, type: 2}
-  solidCollider: {fileID: 1714931092}
-  pickupTrigger: {fileID: 1714931091}
   boardHopHeight: 1
   ejectedSpin: 3
 --- !u!135 &1714931091
@@ -20275,6 +21588,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -20394,6 +21711,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (29)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20456,6 +21777,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20475,7 +21800,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1727729797}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fence Straight line 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20530,6 +21855,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -20772,6 +22101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20838,6 +22171,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20898,6 +22235,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (31)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20965,6 +22306,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (48)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21030,6 +22375,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (51)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21159,6 +22508,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21180,6 +22533,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -21252,7 +22609,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1778401398}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Guardrails Section A Outside
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21366,6 +22723,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21465,6 +22826,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (42)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21521,6 +22886,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21588,6 +22957,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (52)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21644,6 +23017,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21764,6 +23141,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21829,6 +23210,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (75)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21940,6 +23325,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22001,6 +23390,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22130,6 +23523,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (78)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22191,6 +23588,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22254,6 +23655,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22315,6 +23720,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22383,6 +23792,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22404,6 +23817,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -22518,6 +23935,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22650,6 +24071,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22741,6 +24166,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -22859,6 +24288,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (44)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23033,6 +24466,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23109,7 +24546,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1911085076}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Guardrails Section A Inside
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23179,7 +24616,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1931092311}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Guardrail Section C Inside
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23266,6 +24703,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23287,6 +24728,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -23468,6 +24913,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (41)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23484,6 +24933,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (38)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -23564,6 +25017,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barrier_Block (31)
       objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.76771235
@@ -23637,6 +25094,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -23756,6 +25217,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (79)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23777,6 +25242,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -23954,6 +25423,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24019,6 +25492,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (35)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24220,6 +25697,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24281,6 +25762,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24419,6 +25904,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24547,6 +26036,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (84)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24613,6 +26106,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (61)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24674,6 +26171,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24741,6 +26242,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (81)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24807,6 +26312,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (71)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24868,6 +26377,10 @@ PrefabInstance:
     - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
       propertyPath: m_Name
       value: Fence_Promenade (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24993,6 +26506,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fence_Promenade (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 8201208544825908468, guid: 9b7c7ac7bf3f84d57b6a6669fe55910a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25058,6 +26575,10 @@ PrefabInstance:
     - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
       propertyPath: m_Name
       value: Guardrail_Straight (55)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25142,6 +26663,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (26)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -25261,6 +26786,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Guardrail_Straight (20)
       objectReference: {fileID: 0}
+    - target: {fileID: 8876418607024567791, guid: 85dc45dfc42f744edbd0c8614a045e9c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25287,6 +26816,10 @@ PrefabInstance:
     - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_Name
       value: Barrier_Block (40)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681876849928564, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3700733647313642969, guid: c229d366c427846c8ad2b10faf12b09b, type: 3}
       propertyPath: m_LocalScale.x
@@ -26087,7 +27620,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 7f6704c8d39027141b5aeb4ceffb9340, type: 2}
   groundMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 8
   groundCheckMargin: 0.6
 --- !u!114 &1662132923253708687
 MonoBehaviour:
@@ -26386,6 +27919,7 @@ GameObject:
   - component: {fileID: 8776218397433488730}
   - component: {fileID: 8776218397433488732}
   - component: {fileID: 8776218397433488731}
+  - component: {fileID: 8776218397433488733}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -26644,6 +28178,8 @@ RectTransform:
   - {fileID: 2082614039859096302}
   - {fileID: 4562340438609647012}
   - {fileID: 3847562398897287278}
+  - {fileID: 757625081}
+  - {fileID: 1510007865}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -27616,6 +29152,7 @@ GameObject:
   - component: {fileID: 5756817610674149036}
   - component: {fileID: 2425621909435040536}
   - component: {fileID: 6576869809178556258}
+  - component: {fileID: 6576869809178556259}
   m_Layer: 5
   m_Name: Canvas_HUD (1)
   m_TagString: Untagged
@@ -28409,6 +29946,28 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &6576869809178556259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5022765085118586652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5a194bc5165d9f4d87e48ebdc693701, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatusHUD
+  offTrack: {fileID: 8776218397433488733}
+  rescueTimer: {fileID: 59243364}
+  gameOver: {fileID: 59243363}
+  offTrackPrompt: {fileID: 1510007864}
+  rescuePanel: {fileID: 757625080}
+  rescueText: {fileID: 362365242}
+  warningSeconds: 3
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  warningColor: {r: 1, g: 0, b: 0, a: 1}
+  gameOverPanel: {fileID: 0}
 --- !u!1 &6588251474040902177
 GameObject:
   m_ObjectHideFlags: 0
@@ -29840,6 +31399,20 @@ MonoBehaviour:
   pickupDelay: 1.5
   ejectedLifetime: 6
   invulnerabilityTime: 1
+--- !u!114 &8776218397433488733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933200163203965920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c11213764d13e124597fba09efdc3769, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OffTrackDetector
+  checkDistance: 3
+  graceTime: 2
 --- !u!114 &8852403927560302376
 MonoBehaviour:
   m_ObjectHideFlags: 0

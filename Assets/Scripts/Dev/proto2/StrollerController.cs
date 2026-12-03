@@ -1,10 +1,11 @@
 using UnityEngine;
 
-
-// Carriola arcade: adelante, atrás, giro, aceleración con curva, derrape, salto y turbo.
-// Funciona en zonas planas y también sobre rampas, paredes y loops: se pega a la superficie
-//que tiene debajo, se inclina para seguirla y avanza sobre ella.
-
+/// <summary>
+/// Carriola arcade: adelante, atrás, giro, aceleración con curva, derrape, salto y turbo.
+/// Funciona en zonas planas y también sobre rampas, paredes y loops: se pega a la superficie
+/// que tiene debajo, se inclina para seguirla y avanza sobre ella.
+/// Lee un IStrollerInput y los valores de un StrollerStats.
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class StrollerController : MonoBehaviour
 {
@@ -12,9 +13,8 @@ public class StrollerController : MonoBehaviour
 
     [Header("Suelo")]
     [SerializeField] LayerMask groundMask = ~0;
-    [Tooltip("Margen extra (m) bajo el collider para detectar la superficie. La distancia total se calcula sola según el tamaño del collider.")]
+    [Tooltip("Margen extra (m) bajo el collider para detectar la superficie. La distancia total se calcula sola según el tamaño del collider. En curvas cerradas, súbelo un poco.")]
     [SerializeField] float groundCheckMargin = 0.3f;
-
 
     float groundCheckDistance;
     Rigidbody rb;
@@ -34,29 +34,28 @@ public class StrollerController : MonoBehaviour
     float turboCooldownTimer;
     float turboAccessTimer;
 
-    //true mientras el jugador puede usar el turbo (recogió el item y no se acabó el tiempo).
+    /// <summary>true mientras el jugador puede usar el turbo (recogió el item y no se acabó el tiempo).</summary>
     public bool HasTurboAccess => turboAccessTimer > 0f;
-
-    //Segundos restantes de permiso de turbo. Útil para el HUD.
+    /// <summary>Segundos restantes de permiso de turbo. Útil para el HUD.</summary>
     public float TurboAccessRemaining => Mathf.Max(0f, turboAccessTimer);
 
-    // Estado de solo lectura para animación, cámara, audio y HUD 
-    //Velocidad con signo en el eje de avance (negativa = reversa).
-
+    // Estado de solo lectura para animación, cámara, audio y HUD (WheelController, etc.).
+    /// <summary>Velocidad con signo en el eje de avance (negativa = reversa).</summary>
     public float ForwardSpeed => forwardSpeed;
     public bool IsGrounded => grounded;
+    /// <summary>Layers que cuentan como pista. Lo usan otros scripts (OffTrackDetector) para no duplicar el dato.</summary>
+    public LayerMask GroundMask => groundMask;
     public bool IsDrifting => drifting;
-
-    //-1 = derrapa a la izquierda, 1 = a la derecha, 0 = no derrapa.
+    /// <summary>-1 = derrapa a la izquierda, 1 = a la derecha, 0 = no derrapa.</summary>
     public float DriftDirection => drifting ? driftDirection : 0f;
 
-    //Lo llama el item: habilita la tecla de turbo durante turboAccessDuration segundos.
+    /// <summary>Lo llama el item: habilita la tecla de turbo durante turboAccessDuration segundos.</summary>
     public void GrantTurbo()
     {
         turboAccessTimer = stats.turboAccessDuration;
     }
 
-    //Limpia el estado de movimiento (lo usa StrollerRespawn al reaparecer).
+    /// <summary>Limpia el estado de movimiento (lo usa StrollerRespawn al reaparecer).</summary>
     public void ResetMotion()
     {
         forwardSpeed = 0f;
@@ -72,11 +71,29 @@ public class StrollerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false; // la gravedad (y la adherencia a superficies) las aplicamos nosotros
         rb.constraints = RigidbodyConstraints.None;
+
+        // La rotación la decide este script (SteerAndAlign), no la física. Con una inercia enorme, la fricción
+        // del suelo o los choques apenas pueden hacer girar la carriola (sobre todo si el chasis es una esfera,
+        // que de otro modo "rodaría" y se desviaría sola).
+        rb.inertiaTensor = Vector3.one * 1000f;
+        rb.inertiaTensorRotation = Quaternion.identity;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
 
         input = GetComponent<IStrollerInput>();
         CacheGroundCheckDistance();
+    }
+
+    // La gravedad la aplica este script. Si el script se desactiva (por ejemplo al perder la partida),
+    // se le devuelve la gravedad normal al Rigidbody; si no, la carriola se quedaría flotando.
+    void OnEnable()
+    {
+        if (rb != null) rb.useGravity = false;
+    }
+
+    void OnDisable()
+    {
+        if (rb != null) rb.useGravity = true;
     }
 
     // Mide desde el pivote hasta la base de los colliders, así funciona con cubo, esfera o cualquier forma y escala.
@@ -115,7 +132,7 @@ public class StrollerController : MonoBehaviour
         UpdateDrift();
         UpdateTurbo(dt);
 
-        Vector3 velocity = rb.linearVelocity;
+        Vector3 velocity = rb.linearVelocity; // Unity 2022 o anterior: rb.velocity
 
         if (grounded)
             velocity = GroundMovement(velocity, dt);
@@ -131,7 +148,6 @@ public class StrollerController : MonoBehaviour
 
         // Sobre una superficie: adherencia hacia ella (suelo, pared o techo).
         // En el aire, o justo al saltar: gravedad normal del mundo.
-
         bool leavingSurface = grounded && Vector3.Dot(velocity, groundNormal) > 0.5f;
         if (grounded && !leavingSurface)
             velocity -= groundNormal * (stats.surfaceAdhesion * dt);
@@ -267,7 +283,6 @@ public class StrollerController : MonoBehaviour
 
         // 1) Inclinación: el "arriba" de la carriola se acerca a la normal de la superficie
         //    (en el aire, se endereza hacia el arriba del mundo).
-
         Vector3 targetUp = grounded ? groundNormal : Vector3.up;
         float alignSpeed = grounded ? stats.groundAlignSpeed : stats.airAlignSpeed;
         Quaternion aligned = Quaternion.FromToRotation(current * Vector3.up, targetUp) * current;
