@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using System.Collections;
 
 public class CountdownManager : MonoBehaviour
@@ -20,13 +21,31 @@ public class CountdownManager : MonoBehaviour
 
     [Header("Audio")]
     public AudioSource audioSource;
-    public AudioClip beepClip;     // Sonido para 3,2,1
-    public AudioClip startClip;    // Sonido para ¡YA!/INICIA
+    public AudioClip beepClip;
+    public AudioClip startClip;
+
+    // Estado del conteo
+    public bool CountdownActivo { get; private set; }
 
     void Start()
     {
-        controlJugador.enabled = false;
+        CountdownActivo = true;
+
+        if (controlJugador != null)
+            controlJugador.enabled = false;
+
         StartCoroutine(Contar());
+    }
+
+    void Update()
+    {
+        // Mientras el conteo esté activo, consumir ESC
+        if (CountdownActivo &&
+            Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            // No hacer nada
+        }
     }
 
     IEnumerator Contar()
@@ -50,6 +69,10 @@ public class CountdownManager : MonoBehaviour
         yield return new WaitForSeconds(1f);
 
         imagenCountdown.gameObject.SetActive(false);
-        controlJugador.enabled = true;
+
+        CountdownActivo = false;
+
+        if (controlJugador != null)
+            controlJugador.enabled = true;
     }
 }
