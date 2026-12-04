@@ -22215,9 +22215,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1662132923253708687}
-        m_TargetAssemblyTypeName: ControlPausa, Assembly-CSharp
-        m_MethodName: Reiniciar
+      - m_Target: {fileID: 59243363}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
+        m_MethodName: Restart
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
