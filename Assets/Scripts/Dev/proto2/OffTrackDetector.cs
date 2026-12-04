@@ -6,6 +6,7 @@ using UnityEngine;
 /// no está en el Ground Mask de StrollerController (otra layer, o nada).
 /// Va en la carriola. La UI (PlayerStatusHUD) usa IsOffTrack para avisar "Presiona R".
 /// </summary>
+
 [RequireComponent(typeof(Rigidbody), typeof(StrollerController))]
 public class OffTrackDetector : MonoBehaviour
 {
@@ -21,7 +22,7 @@ public class OffTrackDetector : MonoBehaviour
 
     public bool IsOffTrack { get; private set; }
 
-    /// <summary>Cambió el estado fuera/dentro de la pista (parámetro: true = fuera).</summary>
+    //Cambió el estado fuera/dentro de la pista (parámetro: true = fuera).
     public event Action<bool> OnOffTrackChanged;
 
     void Awake()

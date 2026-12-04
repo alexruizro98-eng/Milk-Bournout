@@ -16,7 +16,8 @@ public class BabyRescueTimer : MonoBehaviour
     bool hasCarriedBabies;
 
     public bool IsActive { get; private set; }
-    /// <summary>Segundos que quedan para recoger un bebé.</summary>
+
+    //Segundos que quedan para recoger un bebé.
     public float Remaining { get; private set; }
     public float RescueSeconds => rescueSeconds;
 

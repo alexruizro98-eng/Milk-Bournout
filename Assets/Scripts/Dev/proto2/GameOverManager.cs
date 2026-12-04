@@ -80,9 +80,9 @@ public class GameOverManager : MonoBehaviour
         Debug.Log("GAME OVER");
     }
 
-    /// <summary>
-    /// Reinicia la escena actual.
-    /// </summary>
+    
+    // Reinicia la escena actual.
+   
     public void Restart()
     {
         Time.timeScale = 1f;

@@ -1144,6 +1144,7 @@ MonoBehaviour:
   gameOverPanel: {fileID: 1410474321443193271}
   disableOnDefeat:
   - {fileID: 1659903251392294145}
+  - {fileID: 59243361}
 --- !u!114 &59243364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22215,9 +22216,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 59243363}
-        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
-        m_MethodName: Restart
+      - m_Target: {fileID: 59243361}
+        m_TargetAssemblyTypeName: Pause, Assembly-CSharp
+        m_MethodName: Reiniciar
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -27066,8 +27067,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00000095367, y: -24.2}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0.00000095367, y: -22.8}
+  m_SizeDelta: {x: 100, y: 145}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &254822601075291213
 RectTransform:
@@ -27085,8 +27086,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00000095367, y: 18.5}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0.00000095367, y: 21.5064}
+  m_SizeDelta: {x: 100, y: 145}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &390093171855427408
 GameObject:
@@ -27233,7 +27234,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1662132923253708687}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ControlPausa, Assembly-CSharp
         m_MethodName: MenuPrincipal
         m_Mode: 1
@@ -27392,21 +27393,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &955867599220362907
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8630132989780092929}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95a82a6ffa97c784e89c679d1233b5aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ControlMenu
-  panelMusica: {fileID: 7107830010822186187}
-  sliderVolumen: {fileID: 7631675320736213742}
-  musicaFondo: {fileID: 0}
 --- !u!222 &968419647797972712
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -27533,8 +27519,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1662132923253708687}
-        m_TargetAssemblyTypeName: ControlPausa, Assembly-CSharp
+      - m_Target: {fileID: 59243361}
+        m_TargetAssemblyTypeName: Pause, Assembly-CSharp
         m_MethodName: Reiniciar
         m_Mode: 1
         m_Arguments:
@@ -27776,20 +27762,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   groundCheckMargin: 0.6
---- !u!114 &1662132923253708687
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8630132989780092929}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3437108489920b344bbecf57fed66541, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ControlPausa
-  menuPausa: {fileID: 0}
-  menuMusica: {fileID: 7107830010822186187}
 --- !u!114 &1691403650562612936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27905,8 +27877,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0000076294, y: -2.2}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -0.0000095367, y: 0.0000035763}
+  m_SizeDelta: {x: 100, y: 145}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &1822439324322152143
 Transform:
@@ -29319,8 +29291,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0000076294, y: -44.9}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -0.0000076294, y: -44.2}
+  m_SizeDelta: {x: 100, y: 145}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5184117525462479026
 MonoBehaviour:
@@ -30947,7 +30919,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 955867599220362907}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ControlMenu, Assembly-CSharp
         m_MethodName: CambiarVolumen
         m_Mode: 1
@@ -30970,7 +30942,7 @@ GameObject:
   - component: {fileID: 2407414740558840445}
   - component: {fileID: 8976975035265923900}
   m_Layer: 0
-  m_Name: MusicManager (1)
+  m_Name: 'MusicManager '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31365,12 +31337,13 @@ MonoBehaviour:
   imagenCountdown: {fileID: 685185156960904349}
   duracionNumero: 1
   controlJugador: {fileID: 1659903251392294145}
+  pauseMenu: {fileID: 59243361}
   "tama\xF1oInicia": {x: 850, y: 500}
   Numero3: {fileID: 21300000, guid: 4660dba30a63edd499f4b5dc229d3049, type: 3}
   Numero2: {fileID: 21300000, guid: 9283332e3266d26499940595246b8916, type: 3}
   Numero1: {fileID: 21300000, guid: 46e93d809354c5d4399e811df1efc1a9, type: 3}
   ImagenInicia: {fileID: 21300000, guid: 4845f974c803a00498d1d1512658031a, type: 3}
-  audioSource: {fileID: 1457354557}
+  audioSource: {fileID: 0}
   beepClip: {fileID: 8300000, guid: 2642750f0ff2f2649a27dd0a196eb25c, type: 3}
   startClip: {fileID: 8300000, guid: 5c139a4dd3ca86a4f8173d33a47b6a9a, type: 3}
 --- !u!222 &8559454899125357200
@@ -31442,8 +31415,6 @@ GameObject:
   - component: {fileID: 5230299401247128890}
   - component: {fileID: 5436153419984913377}
   - component: {fileID: 1553245593905533524}
-  - component: {fileID: 1662132923253708687}
-  - component: {fileID: 955867599220362907}
   - component: {fileID: 8483557798930678296}
   m_Layer: 5
   m_Name: Canvas

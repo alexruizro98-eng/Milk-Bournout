@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 using System.Collections;
 
 public class CountdownManager : MonoBehaviour
@@ -8,7 +7,10 @@ public class CountdownManager : MonoBehaviour
     [Header("UI")]
     public Image imagenCountdown;
     public float duracionNumero = 1f;
+
+    [Header("Scripts a bloquear")]
     public MonoBehaviour controlJugador;
+    public MonoBehaviour pauseMenu;
 
     [Header("Tamaño Imagen Inicia")]
     public Vector2 tamañoInicia = new Vector2(750, 350);
@@ -24,47 +26,49 @@ public class CountdownManager : MonoBehaviour
     public AudioClip beepClip;
     public AudioClip startClip;
 
-    // Estado del conteo
     public bool CountdownActivo { get; private set; }
 
-    void Start()
+    private void Start()
     {
         CountdownActivo = true;
 
         if (controlJugador != null)
             controlJugador.enabled = false;
 
+        if (pauseMenu != null)
+            pauseMenu.enabled = false;
+
         StartCoroutine(Contar());
     }
 
-    void Update()
-    {
-        // Mientras el conteo esté activo, consumir ESC
-        if (CountdownActivo &&
-            Keyboard.current != null &&
-            Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            // No hacer nada
-        }
-    }
-
-    IEnumerator Contar()
+    private IEnumerator Contar()
     {
         imagenCountdown.sprite = Numero3;
-        audioSource.PlayOneShot(beepClip);
+
+        if (audioSource != null && beepClip != null)
+            audioSource.PlayOneShot(beepClip);
+
         yield return new WaitForSeconds(duracionNumero);
 
         imagenCountdown.sprite = Numero2;
-        audioSource.PlayOneShot(beepClip);
+
+        if (audioSource != null && beepClip != null)
+            audioSource.PlayOneShot(beepClip);
+
         yield return new WaitForSeconds(duracionNumero);
 
         imagenCountdown.sprite = Numero1;
-        audioSource.PlayOneShot(beepClip);
+
+        if (audioSource != null && beepClip != null)
+            audioSource.PlayOneShot(beepClip);
+
         yield return new WaitForSeconds(duracionNumero);
 
         imagenCountdown.sprite = ImagenInicia;
         imagenCountdown.rectTransform.sizeDelta = tamañoInicia;
-        audioSource.PlayOneShot(startClip);
+
+        if (audioSource != null && startClip != null)
+            audioSource.PlayOneShot(startClip);
 
         yield return new WaitForSeconds(1f);
 
@@ -74,5 +78,8 @@ public class CountdownManager : MonoBehaviour
 
         if (controlJugador != null)
             controlJugador.enabled = true;
+
+        if (pauseMenu != null)
+            pauseMenu.enabled = true;
     }
 }
