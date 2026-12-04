@@ -7,8 +7,7 @@ using UnityEngine;
 ///   - Aviso "Presiona R para regresar a la pista" cuando la carriola se sale de la pista.
 ///   - Cuenta atrás para recoger un bebé tras perder el último.
 ///   - Pantalla de derrota.
-/// Solo enciende y apaga objetos de UI; el texto de cada aviso lo escribes tú en el Canvas.
-/// Ponlo en el Canvas (o en cualquier objeto que siempre esté activo).
+/// Solo enciende y apaga objetos de UI.
 /// </summary>
 public class PlayerStatusHUD : MonoBehaviour
 {

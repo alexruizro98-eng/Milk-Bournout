@@ -7,7 +7,10 @@ public class CountdownManager : MonoBehaviour
     [Header("UI")]
     public Image imagenCountdown;
     public float duracionNumero = 1f;
+
+    [Header("Scripts a bloquear")]
     public MonoBehaviour controlJugador;
+    public MonoBehaviour pauseMenu;
 
     [Header("Tamaño Imagen Inicia")]
     public Vector2 tamañoInicia = new Vector2(750, 350);
@@ -20,36 +23,63 @@ public class CountdownManager : MonoBehaviour
 
     [Header("Audio")]
     public AudioSource audioSource;
-    public AudioClip beepClip;     // Sonido para 3,2,1
-    public AudioClip startClip;    // Sonido para ¡YA!/INICIA
+    public AudioClip beepClip;
+    public AudioClip startClip;
 
-    void Start()
+    public bool CountdownActivo { get; private set; }
+
+    private void Start()
     {
-        controlJugador.enabled = false;
+        CountdownActivo = true;
+
+        if (controlJugador != null)
+            controlJugador.enabled = false;
+
+        if (pauseMenu != null)
+            pauseMenu.enabled = false;
+
         StartCoroutine(Contar());
     }
 
-    IEnumerator Contar()
+    private IEnumerator Contar()
     {
         imagenCountdown.sprite = Numero3;
-        audioSource.PlayOneShot(beepClip);
+
+        if (audioSource != null && beepClip != null)
+            audioSource.PlayOneShot(beepClip);
+
         yield return new WaitForSeconds(duracionNumero);
 
         imagenCountdown.sprite = Numero2;
-        audioSource.PlayOneShot(beepClip);
+
+        if (audioSource != null && beepClip != null)
+            audioSource.PlayOneShot(beepClip);
+
         yield return new WaitForSeconds(duracionNumero);
 
         imagenCountdown.sprite = Numero1;
-        audioSource.PlayOneShot(beepClip);
+
+        if (audioSource != null && beepClip != null)
+            audioSource.PlayOneShot(beepClip);
+
         yield return new WaitForSeconds(duracionNumero);
 
         imagenCountdown.sprite = ImagenInicia;
         imagenCountdown.rectTransform.sizeDelta = tamañoInicia;
-        audioSource.PlayOneShot(startClip);
+
+        if (audioSource != null && startClip != null)
+            audioSource.PlayOneShot(startClip);
 
         yield return new WaitForSeconds(1f);
 
         imagenCountdown.gameObject.SetActive(false);
-        controlJugador.enabled = true;
+
+        CountdownActivo = false;
+
+        if (controlJugador != null)
+            controlJugador.enabled = true;
+
+        if (pauseMenu != null)
+            pauseMenu.enabled = true;
     }
 }

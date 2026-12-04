@@ -1140,6 +1140,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverManager
   rescueTimer: {fileID: 59243364}
+  countdownTimer: {fileID: 1889197426938428295}
+  gameOverPanel: {fileID: 1410474321443193271}
   disableOnDefeat:
   - {fileID: 1659903251392294145}
   - {fileID: 59243361}
@@ -31335,6 +31337,7 @@ MonoBehaviour:
   imagenCountdown: {fileID: 685185156960904349}
   duracionNumero: 1
   controlJugador: {fileID: 1659903251392294145}
+  pauseMenu: {fileID: 59243361}
   "tama\xF1oInicia": {x: 850, y: 500}
   Numero3: {fileID: 21300000, guid: 4660dba30a63edd499f4b5dc229d3049, type: 3}
   Numero2: {fileID: 21300000, guid: 9283332e3266d26499940595246b8916, type: 3}
