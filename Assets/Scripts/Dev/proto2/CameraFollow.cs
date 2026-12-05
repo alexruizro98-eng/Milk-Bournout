@@ -21,8 +21,32 @@ public class FollowCamera : MonoBehaviour
     [Tooltip("Qué tan rápido la cámara acompaña hacia dónde mira la carriola.")]
     [SerializeField] float headingSmoothing = 6f;
 
+    [Header("Sensación de velocidad (opcional)")]
+    [SerializeField] StrollerController controller;
+    [Tooltip("FOV extra al ir a velocidad máxima.")]
+    [SerializeField] float speedFovBoost = 8f;
+    [Tooltip("FOV extra mientras el turbo está activo.")]
+    [SerializeField] float turboFovBoost = 14f;
+    [SerializeField] float fovSmoothing = 6f;
+    [Tooltip("Velocidad a la que se alcanza el FOV de velocidad completa.")]
+    [SerializeField] float fullSpeed = 18f;
+
+    Camera cam;
+    float baseFov;
+    float shake;           // intensidad actual (m)
+    float shakeDecay = 6f;
+
+    /// <summary>Sacude la cámara (m). Llámalo al chocar o perder un bebé.</summary>
+    public void AddShake(float amount) { shake = Mathf.Max(shake, amount); }
+
     Vector3 smoothedUp = Vector3.up;
     Vector3 smoothedForward = Vector3.forward;
+
+    void Awake()
+    {
+        cam = GetComponent<Camera>();
+        if (cam != null) baseFov = cam.fieldOfView;
+    }
 
     void Start()
     {
@@ -41,6 +65,21 @@ public class FollowCamera : MonoBehaviour
         Place(1f - Mathf.Exp(-positionSmoothing * dt),
               1f - Mathf.Exp(-tiltSmoothing * dt),
               1f - Mathf.Exp(-headingSmoothing * dt));
+
+        UpdateFov(dt);
+        if (shake > 0.001f)
+        {
+            transform.position += Random.insideUnitSphere * shake;
+            shake = Mathf.MoveTowards(shake, 0f, shake * shakeDecay * dt + 0.01f * dt);
+        }
+    }
+
+    void UpdateFov(float dt)
+    {
+        if (cam == null || controller == null) return;
+        float k = Mathf.Clamp01(Mathf.Abs(controller.ForwardSpeed) / fullSpeed);
+        float target = baseFov + speedFovBoost * k * k + (controller.IsTurboActive ? turboFovBoost : 0f);
+        cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, target, 1f - Mathf.Exp(-fovSmoothing * dt));
     }
 
     void Place(float positionT, float tiltT, float headingT)
