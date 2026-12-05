@@ -29767,7 +29767,7 @@ MonoBehaviour:
   speedFovBoost: 8
   turboFovBoost: 14
   fovSmoothing: 6
-  fullSpeed: 18
+  fullSpeed: 15
 --- !u!33 &5481191892561485676
 MeshFilter:
   m_ObjectHideFlags: 0
