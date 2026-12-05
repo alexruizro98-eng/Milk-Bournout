@@ -21,6 +21,25 @@ public class Baby : MonoBehaviour
     [Tooltip("Cuánto gira (rad/s) al salir volando.")]
     [SerializeField] float ejectedSpin = 3f;
 
+    [Header("Squash & stretch")]
+    [Tooltip("Hijo con el modelo del bebé (el que se deforma). Opcional: si lo dejas vacío se detecta solo y se envuelve en un pivote en los pies.")]
+    [SerializeField] Transform visual;
+    [Tooltip("Cuánto se estira al saltar al asiento (0.3 = +30 % de alto).")]
+    [SerializeField] float boardStretch = 0.3f;
+    [Tooltip("Cuánto se aplasta al caer en el asiento.")]
+    [SerializeField] float boardLandSquash = 0.35f;
+    [Tooltip("Cuánto se estira al salir expulsado.")]
+    [SerializeField] float ejectStretch = 0.45f;
+    [Tooltip("Aplastamiento máximo al rebotar contra el suelo.")]
+    [SerializeField] float impactSquashMax = 0.4f;
+    [Tooltip("Duración del rebote elástico (s).")]
+    [SerializeField] float springTime = 0.55f;
+    [Tooltip("Cuántas oscilaciones da el rebote.")]
+    [SerializeField] float springBounces = 2.5f;
+
+    Vector3 visualBase = Vector3.one;
+    Coroutine springRoutine;
+
     Rigidbody rb;
     Collider[] colliders; // TODOS los colliders del bebé y sus hijos: los sólidos y los triggers
     State state = State.Waiting;
@@ -46,6 +65,8 @@ public class Baby : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         baseWorldScale = transform.lossyScale;
         colliders = GetComponentsInChildren<Collider>(true);
+
+        SetupVisual();
 
         bool hasSolid = false, hasTrigger = false;
         foreach (Collider c in colliders)
@@ -74,6 +95,8 @@ public class Baby : MonoBehaviour
     public void BoardSeat(Transform seat, float travelTime)
     {
         StopAllCoroutines();
+        springRoutine = null;
+        ResetDeform();
         state = State.Riding;
 
         if (!rb.isKinematic)
@@ -98,6 +121,7 @@ public class Baby : MonoBehaviour
     public void Eject(Vector3 velocity, Collider[] strollerColliders, float pickupDelay, float lifetime)
     {
         StopAllCoroutines();
+        springRoutine = null;
         state = State.Ejected;
 
         // Se suelta conservando posición y giro, y se le devuelve su tamaño original de forma explícita.
@@ -126,6 +150,83 @@ public class Baby : MonoBehaviour
 
         pickupAllowedTime = Time.time + pickupDelay;
         despawnTime = Time.time + lifetime;
+
+        Squash(ejectStretch); // salta con un estirón y se asienta con rebote elástico
+    }
+
+    /// <summary>Deformación elástica: positivo = se estira (alto), negativo = se aplasta. Vuelve a la normalidad solo.</summary>
+    public void Squash(float amount)
+    {
+        if (visual == null) return;
+        if (springRoutine != null) StopCoroutine(springRoutine);
+        springRoutine = StartCoroutine(Spring(amount));
+    }
+
+    // Envuelve el modelo en un pivote propio ("SquashPivot") colocado en sus pies.
+    // Así la deformación no depende de dónde esté el pivote del modelo ni choca con su Animator.
+    void SetupVisual()
+    {
+        Transform model = visual;
+        if (model == null)
+        {
+            foreach (Transform child in transform)
+                if (child.GetComponentInChildren<Renderer>(true) != null) { model = child; break; }
+        }
+        if (model == null)
+        {
+            Debug.LogWarning($"{name}: no encontré el modelo en un objeto hijo, así que no habrá squash & stretch. " +
+                             "Mete el modelo dentro de un objeto hijo del bebé (o asígnalo en 'Visual').", this);
+            return;
+        }
+
+        Renderer[] renderers = model.GetComponentsInChildren<Renderer>(true);
+        Bounds bounds = renderers[0].bounds;
+        foreach (Renderer r in renderers) bounds.Encapsulate(r.bounds);
+        Vector3 feet = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+
+        Transform pivot = new GameObject("SquashPivot").transform;
+        pivot.SetParent(transform, false);
+        pivot.position = feet;
+        model.SetParent(pivot, true); // conserva su posición y tamaño en el mundo
+
+        visual = pivot;
+        visualBase = pivot.localScale;
+    }
+
+    IEnumerator Spring(float amount)
+    {
+        for (float t = 0f; t < springTime; t += Time.deltaTime)
+        {
+            float k = t / springTime;
+            // Oscilación amortiguada: arranca en 'amount' y se apaga.
+            float d = amount * Mathf.Cos(k * springBounces * Mathf.PI * 2f) * Mathf.Pow(1f - k, 2f);
+            SetDeform(d);
+            yield return null;
+        }
+        ResetDeform();
+        springRoutine = null;
+    }
+
+    // Conserva el volumen: si se estira en Y, se afina en X/Z (y al revés).
+    void SetDeform(float d)
+    {
+        if (visual == null) return;
+        d = Mathf.Clamp(d, -0.8f, 1.5f);
+        float y = 1f + d;
+        float xz = 1f / Mathf.Sqrt(y);
+        visual.localScale = new Vector3(visualBase.x * xz, visualBase.y * y, visualBase.z * xz);
+    }
+
+    void ResetDeform()
+    {
+        if (visual != null) visual.localScale = visualBase;
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (state != State.Ejected) return;
+        float speed = collision.relativeVelocity.magnitude;
+        if (speed > 3f) Squash(-Mathf.Min(impactSquashMax, speed * 0.05f));
     }
 
     IEnumerator MoveToSeat(Transform seat, float travelTime)
@@ -141,12 +242,15 @@ public class Baby : MonoBehaviour
             transform.localPosition = position;
             transform.localRotation = Quaternion.Slerp(startRotation, Quaternion.identity, k);
             transform.localScale = LocalScaleUnder(seat);
+            SetDeform(boardStretch * Mathf.Sin(k * Mathf.PI)); // se estira en el aire
             yield return null;
         }
 
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity; // sentado y derecho
         transform.localScale = LocalScaleUnder(seat);
+
+        Squash(-boardLandSquash); // aterriza aplastado y rebota hasta quedar sentado
     }
 
     // Escala local que hace que el bebé mida lo mismo que siempre aunque el asiento (o la carriola) esté escalado.
