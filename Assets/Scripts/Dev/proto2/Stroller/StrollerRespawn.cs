@@ -1,5 +1,3 @@
-
-
 using UnityEngine;
 
 /// <summary>
@@ -22,6 +20,10 @@ public class StrollerRespawn : MonoBehaviour
     [Tooltip("Metros por debajo de la altura inicial a los que se considera que cayó del mapa.")]
     [SerializeField] float fallDistance = 20f;
 
+    [Header("Vueltas (opcional)")]
+    [Tooltip("Si lo asignas, reaparece en el último punto de control cruzado en lugar de en la salida.")]
+    [SerializeField] LapTracker lapTracker;
+
     Rigidbody rb;
     IStrollerInput input;
     StrollerController controller;
@@ -37,6 +39,9 @@ public class StrollerRespawn : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         input = GetComponent<IStrollerInput>();
         controller = GetComponent<StrollerController>();
+
+        // Si no se asignó a mano, se busca el LapTracker de la escena para reaparecer en el último checkpoint.
+        if (lapTracker == null) lapTracker = FindFirstObjectByType<LapTracker>();
 
         startPosition = transform.position;
         startRotation = transform.rotation;
@@ -79,8 +84,22 @@ public class StrollerRespawn : MonoBehaviour
     {
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
-        rb.position = startPosition;
-        rb.rotation = startRotation;
+        Vector3 position = startPosition;
+        Quaternion rotation = startRotation;
+        if (lapTracker != null && lapTracker.TryGetRespawnPose(out Vector3 cpPosition, out Quaternion cpRotation))
+        {
+            position = cpPosition;
+            rotation = cpRotation;
+            Debug.Log($"[Respawn] Reaparece en el último checkpoint ({position}).", this);
+        }
+        else
+        {
+            Debug.Log(lapTracker == null
+                ? "[Respawn] Reaparece en la salida: no hay LapTracker en la escena."
+                : "[Respawn] Reaparece en la salida: aún no has cruzado ningún checkpoint (o la carrera no ha empezado).", this);
+        }
+        rb.position = position;
+        rb.rotation = rotation;
 
         controller.ResetMotion();
 

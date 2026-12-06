@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
@@ -28,10 +29,17 @@ public class CountdownManager : MonoBehaviour
 
     public bool CountdownActivo { get; private set; }
 
-    private void Start()
+    /// <summary>Se dispara cuando termina la cuenta y el jugador ya puede moverse. RaceManager arranca el reloj aquí.</summary>
+    public event Action OnCountdownFinished;
+
+    // Se marca activo en Awake (no en Start) para que otros scripts lo vean activo desde su propio Start.
+    private void Awake()
     {
         CountdownActivo = true;
+    }
 
+    private void Start()
+    {
         if (controlJugador != null)
             controlJugador.enabled = false;
 
@@ -81,5 +89,7 @@ public class CountdownManager : MonoBehaviour
 
         if (pauseMenu != null)
             pauseMenu.enabled = true;
+
+        OnCountdownFinished?.Invoke();
     }
 }

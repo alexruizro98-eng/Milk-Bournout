@@ -4,88 +4,64 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Condición de derrota:
-/// - Se acaba el tiempo de rescate (BabyRescueTimer).
-/// - Se acaba el tiempo de carrera (CountdownTimer).
+/// Condición de derrota: se pierde cuando se acaba el tiempo de rescate (BabyRescueTimer).
 /// Al perder, desactiva el control de la carriola y permite reiniciar la escena con R.
+/// Ponlo en un objeto vacío de la escena (por ejemplo "GameManager").
 /// </summary>
 public class GameOverManager : MonoBehaviour
 {
-    [Header("Timers")]
-    [SerializeField] private BabyRescueTimer rescueTimer;
-    [SerializeField] private CountdownTimer countdownTimer;
-
-    [Header("UI")]
-    [SerializeField] private GameObject gameOverPanel;
-
-    [Tooltip("Componentes que se desactivan al perder. Normalmente el PlayerInput de la carriola.")]
-    [SerializeField] private Behaviour[] disableOnDefeat;
+    [SerializeField] BabyRescueTimer rescueTimer;
+    [Tooltip("Componentes que se desactivan al perder. Normalmente el PlayerInput de la carriola " +
+             "(al desactivarlo también deja de funcionar la R de reaparecer, que pasa a reiniciar la partida).")]
+    [SerializeField] Behaviour[] disableOnDefeat;
 
     public bool IsDefeated { get; private set; }
+    /// <summary>true si el jugador completó la carrera.</summary>
+    public bool IsFinished { get; private set; }
 
     public event Action OnDefeat;
 
-    private void Awake()
+    void OnEnable()
     {
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(false);
+        if (rescueTimer != null) rescueTimer.OnExpired += Defeat;
     }
 
-    private void OnEnable()
+    void OnDisable()
     {
-        if (rescueTimer != null)
-            rescueTimer.OnExpired += Defeat;
-
-        if (countdownTimer != null)
-            countdownTimer.TimeExpired += Defeat;
+        if (rescueTimer != null) rescueTimer.OnExpired -= Defeat;
     }
 
-    private void OnDisable()
+    void Update()
     {
-        if (rescueTimer != null)
-            rescueTimer.OnExpired -= Defeat;
-
-        if (countdownTimer != null)
-            countdownTimer.TimeExpired -= Defeat;
-    }
-
-    private void Update()
-    {
-        if (IsDefeated &&
-            Keyboard.current != null &&
-            Keyboard.current.rKey.wasPressedThisFrame)
-        {
+        if ((IsDefeated || IsFinished) && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
             Restart();
-        }
     }
 
-    private void Defeat()
+    /// <summary>Derrota (la llaman el rescate de bebés o el reloj de la carrera). No hace nada si ya ganaste.</summary>
+    public void Defeat()
     {
-        if (IsDefeated)
-            return;
-
+        if (IsDefeated || IsFinished) return;
         IsDefeated = true;
 
         foreach (Behaviour b in disableOnDefeat)
-        {
-            if (b != null)
-                b.enabled = false;
-        }
-
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(true);
+            if (b != null) b.enabled = false;
 
         OnDefeat?.Invoke();
-
-        Debug.Log("GAME OVER");
     }
 
-    
-    // Reinicia la escena actual.
-   
+    /// <summary>Victoria: se completó la carrera. Desactiva el control y permite reiniciar con R.</summary>
+    public void Finish()
+    {
+        if (IsDefeated || IsFinished) return;
+        IsFinished = true;
+
+        foreach (Behaviour b in disableOnDefeat)
+            if (b != null) b.enabled = false;
+    }
+
+    /// <summary>Reinicia la escena actual (debe estar en File > Build Settings).</summary>
     public void Restart()
     {
-        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
