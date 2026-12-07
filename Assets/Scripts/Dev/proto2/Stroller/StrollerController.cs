@@ -34,9 +34,18 @@ public class StrollerController : MonoBehaviour
     float turboCooldownTimer;
     float turboAccessTimer;
 
-    /// <summary>true mientras el jugador puede usar el turbo (recogió el item y no se acabó el tiempo).</summary>
     /// <summary>true mientras el turbo está empujando.</summary>
     public bool IsTurboActive => turboTimer > 0f;
+    /// <summary>true si pulsar Q ahora mismo activaría el turbo (hay permiso y no está en espera).</summary>
+    public bool CanUseTurbo => HasTurboAccess && turboCooldownTimer <= 0f && turboTimer <= 0f;
+    /// <summary>Segundos de espera antes de poder volver a usar el turbo.</summary>
+    public float TurboCooldownRemaining => Mathf.Max(0f, turboCooldownTimer);
+    /// <summary>0..1: cuánto queda del permiso de turbo (para el biberón).</summary>
+    public float TurboAccessFraction => stats.turboAccessDuration > 0f ? Mathf.Clamp01(turboAccessTimer / stats.turboAccessDuration) : 0f;
+    /// <summary>Velocidad máxima sin turbo y con turbo (para la barra de velocidad).</summary>
+    public float MaxSpeed => stats.maxForwardSpeed;
+    public float MaxTurboSpeed => stats.maxForwardSpeed * stats.turboMultiplier;
+    /// <summary>true mientras el jugador tiene el permiso de turbo (recogió el item y no se acabó el tiempo).</summary>
     public bool HasTurboAccess => turboAccessTimer > 0f;
     /// <summary>Segundos restantes de permiso de turbo. Útil para el HUD.</summary>
     public float TurboAccessRemaining => Mathf.Max(0f, turboAccessTimer);
