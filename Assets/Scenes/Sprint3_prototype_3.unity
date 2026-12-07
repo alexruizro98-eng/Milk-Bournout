@@ -2967,8 +2967,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4280295456
+  m_fontColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2985,13 +2985,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -4336,8 +4336,8 @@ MonoBehaviour:
   checkpointBonus: 10
   lapBonus: 15
   requireAllBabies: 1
-  passengers: {fileID: 0}
-  requiredBabies: 0
+  passengers: {fileID: 8776218397433488732}
+  requiredBabies: 4
   startMode: 0
   countdown: {fileID: 8483557798930678296}
   autoStartDelay: 0.5
@@ -8782,7 +8782,7 @@ RectTransform:
   m_GameObject: {fileID: 653071945}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1306516732}
@@ -8812,7 +8812,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "BEB\xC9S 0/0"
+  m_text: "Beb\xE9s 0/0"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1e4d6a9fc136da840832ce0771b945ee, type: 2}
   m_sharedMaterial: {fileID: 6311013683339291113, guid: 1e4d6a9fc136da840832ce0771b945ee, type: 2}
@@ -8821,8 +8821,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4280032286
+  m_fontColor: {r: 0.11949676, g: 0.107847705, b: 0.107847705, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -8878,7 +8878,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -25.208443, y: 0, z: -25.208374, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -13973,7 +13973,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1028860935
 Transform:
   m_ObjectHideFlags: 0
@@ -17896,7 +17896,7 @@ RectTransform:
   m_GameObject: {fileID: 1306516731}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.99167, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 653071946}
@@ -17904,8 +17904,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0.15612793, y: -6.412201}
-  m_SizeDelta: {x: 260, y: 64}
+  m_AnchoredPosition: {x: 1.2393799, y: -6.412201}
+  m_SizeDelta: {x: 300, y: 120}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1306516733
 MonoBehaviour:
@@ -17941,15 +17941,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.08, g: 0.08, b: 0.12, a: 0.65}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: e229d53df9a3cdc4d99ad2acd6179df1, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -30187,8 +30187,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1933200163203965920}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9999987, z: -0, w: 0.0016642242}
-  m_LocalPosition: {x: -178.33734, y: 0.478, z: 176.73965}
+  m_LocalRotation: {x: -0, y: -0.71078044, z: -0, w: -0.703414}
+  m_LocalPosition: {x: -166.94695, y: 0.478, z: -106.26225}
   m_LocalScale: {x: 50, y: 50, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -30205,7 +30205,7 @@ Transform:
   - {fileID: 3778156552652703369}
   - {fileID: 577445747833816541}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -179.809, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -269.403, z: 0}
 --- !u!224 &1333241973665657295
 RectTransform:
   m_ObjectHideFlags: 0
@@ -31495,7 +31495,7 @@ GameObject:
   - component: {fileID: 968419647797972712}
   - component: {fileID: 3072842720730539448}
   m_Layer: 5
-  m_Name: Panel_contador
+  m_Name: Panel_Vueltas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31822,8 +31822,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 34
+  m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -32187,8 +32187,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 34
+  m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
