@@ -21,6 +21,13 @@ public class Baby : MonoBehaviour
     [Tooltip("Cuánto gira (rad/s) al salir volando.")]
     [SerializeField] float ejectedSpin = 3f;
 
+    [Header("Pérdida")]
+    [Tooltip("Un bebé expulsado que nadie recoge (o que cae del mapa) vuelve a su lugar original en vez de desaparecer. " +
+             "Imprescindible si la victoria exige llevar a TODOS los bebés.")]
+    [SerializeField] bool respawnAtOrigin = true;
+    [Tooltip("Metros por debajo de su origen a los que se considera caído del mapa.")]
+    [SerializeField] float fallResetDistance = 40f;
+
     [Header("Squash & stretch")]
     [Tooltip("Hijo con el modelo del bebé (el que se deforma). Opcional: si lo dejas vacío se detecta solo y se envuelve en un pivote en los pies.")]
     [SerializeField] Transform visual;
@@ -45,6 +52,10 @@ public class Baby : MonoBehaviour
     State state = State.Waiting;
     float pickupAllowedTime;
     float despawnTime;
+    Transform originParent;
+    Vector3 originPosition;
+    Quaternion originRotation;
+    Vector3 originLocalScale;
     Vector3 baseWorldScale; // tamaño real del bebé, que debe conservar siempre
 
     /// <summary>Todos los bebés activos de la escena (para indicadores de UI).</summary>
@@ -68,6 +79,11 @@ public class Baby : MonoBehaviour
 
         SetupVisual();
 
+        originParent = transform.parent;
+        originPosition = transform.position;
+        originRotation = transform.rotation;
+        originLocalScale = transform.localScale;
+
         bool hasSolid = false, hasTrigger = false;
         foreach (Collider c in colliders)
         {
@@ -87,8 +103,14 @@ public class Baby : MonoBehaviour
     void Update()
     {
         // Un bebé expulsado que nadie recoge desaparece.
-        if (state == State.Ejected && Time.time >= despawnTime)
-            Destroy(gameObject);
+        if (state != State.Ejected) return;
+
+        bool timedOut = Time.time >= despawnTime;
+        bool fell = transform.position.y < originPosition.y - fallResetDistance;
+        if (!timedOut && !fell) return;
+
+        if (respawnAtOrigin) ResetToOrigin();
+        else Destroy(gameObject);
     }
 
     /// <summary>La carriola lo sube a un asiento (con un saltito).</summary>
@@ -152,6 +174,29 @@ public class Baby : MonoBehaviour
         despawnTime = Time.time + lifetime;
 
         Squash(ejectStretch); // salta con un estirón y se asienta con rebote elástico
+    }
+
+    /// <summary>Vuelve a su sitio original, esperando en la pista como al empezar.</summary>
+    public void ResetToOrigin()
+    {
+        StopAllCoroutines();
+        springRoutine = null;
+        ResetDeform();
+
+        if (!rb.isKinematic)
+        {
+            rb.linearVelocity = Vector3.zero; // Unity 2022 o anterior: rb.velocity
+            rb.angularVelocity = Vector3.zero;
+        }
+        rb.isKinematic = true;
+        rb.interpolation = RigidbodyInterpolation.None;
+        rb.detectCollisions = true;
+
+        state = State.Waiting;
+        transform.SetParent(originParent, false);
+        transform.SetPositionAndRotation(originPosition, originRotation);
+        transform.localScale = originLocalScale;
+        SetColliders(solid: false, trigger: true);
     }
 
     /// <summary>Deformación elástica: positivo = se estira (alto), negativo = se aplasta. Vuelve a la normalidad solo.</summary>

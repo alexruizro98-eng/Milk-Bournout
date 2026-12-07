@@ -34,13 +34,13 @@ public class RaceHUD : MonoBehaviour
 
     void OnEnable()
     {
-        if (race != null) { race.OnTimeBonus += ShowBonus; race.OnFinished += ShowFinish; }
+        if (race != null) { race.OnTimeBonus += ShowBonus; race.OnFinished += ShowFinish; race.OnNeedBabies += ShowNeedBabies; }
         if (laps != null) { laps.OnLapCompleted += ShowLap; laps.OnMissedCheckpoint += ShowMissed; }
     }
 
     void OnDisable()
     {
-        if (race != null) { race.OnTimeBonus -= ShowBonus; race.OnFinished -= ShowFinish; }
+        if (race != null) { race.OnTimeBonus -= ShowBonus; race.OnFinished -= ShowFinish; race.OnNeedBabies -= ShowNeedBabies; }
         if (laps != null) { laps.OnLapCompleted -= ShowLap; laps.OnMissedCheckpoint -= ShowMissed; }
     }
 
@@ -79,13 +79,18 @@ public class RaceHUD : MonoBehaviour
         if (lap < laps.TotalLaps) Message("¡Vuelta " + lap + "!  " + Precise(time), Color.white);
     }
 
+    void ShowNeedBabies(int missing)
+    {
+        Message("¡Faltan " + missing + (missing == 1 ? " bebé" : " bebés") + "! Da otra vuelta", warningColor);
+    }
+
     void ShowMissed(Checkpoint expected) { Message("¡Te saltaste un punto de control!", warningColor); }
 
     void ShowFinish()
     {
         if (finishPanel != null) finishPanel.SetActive(true);
         if (finishText != null)
-            finishText.text = "¡Llegaste!\nTiempo: " + Precise(race.Elapsed) + "\nMejor vuelta: " + Precise(laps.BestLapTime) + "\n\nPresiona R para jugar de nuevo";
+            finishText.text = "¡Llegaste con todos los bebés!\nTiempo: " + Precise(race.Elapsed) + "\nMejor vuelta: " + Precise(laps.BestLapTime) + "\n\nPresiona R para jugar de nuevo";
     }
 
     void Message(string text, Color color)

@@ -23,6 +23,13 @@ public class RaceManager : MonoBehaviour
     [Tooltip("Segundos extra al completar una vuelta (sin contar la última). 0 = desactivado.")]
     [SerializeField] float lapBonus = 15f;
 
+    [Header("Victoria")]
+    [Tooltip("Para ganar hay que cruzar la meta de la última vuelta con TODOS los bebés a bordo.")]
+    [SerializeField] bool requireAllBabies = true;
+    [SerializeField] StrollerPassengers passengers;
+    [Tooltip("Bebés que hay que llevar. 0 = todos los bebés que hay en la escena al empezar.")]
+    [SerializeField] int requiredBabies = 0;
+
     public enum StartMode { WhenCountdownEnds, Auto, WhenPlayerMoves, Manual }
 
     [Header("Inicio")]
@@ -44,6 +51,15 @@ public class RaceManager : MonoBehaviour
     [SerializeField] bool showDebug = true;
 
     public State Current { get; private set; } = State.Waiting;
+
+    /// <summary>Bebés que hay que llevar a bordo al cruzar la meta final.</summary>
+    public int RequiredBabies { get; private set; }
+    public int BabiesAboard => passengers != null ? passengers.Count : 0;
+    public int MissingBabies => Mathf.Max(0, RequiredBabies - BabiesAboard);
+    public bool HasAllBabies => !requireAllBabies || (passengers != null && BabiesAboard >= RequiredBabies);
+
+    /// <summary>La meta final se cruzó sin todos los bebés. Parámetro: cuántos faltaban.</summary>
+    public event Action<int> OnNeedBabies;
     /// <summary>Tiempo que queda.</summary>
     public float Remaining { get; private set; }
     /// <summary>Tiempo transcurrido desde que empezó la carrera.</summary>
@@ -74,6 +90,8 @@ public class RaceManager : MonoBehaviour
         laps.OnCheckpointReached += HandleCheckpoint;
         laps.OnLapCompleted += HandleLap;
         laps.OnFinished += HandleFinished;
+        laps.OnFinishDenied += HandleDenied;
+        laps.FinishCondition = () => HasAllBabies;
     }
 
     void OnDisable()
@@ -83,12 +101,16 @@ public class RaceManager : MonoBehaviour
         laps.OnCheckpointReached -= HandleCheckpoint;
         laps.OnLapCompleted -= HandleLap;
         laps.OnFinished -= HandleFinished;
+        laps.OnFinishDenied -= HandleDenied;
+        laps.FinishCondition = null;
     }
 
     void Start()
     {
         if (laps == null) Debug.LogWarning($"{name}: asigna el LapTracker en RaceManager.", this);
         if (gameOver == null) Debug.LogWarning($"{name}: asigna el GameOverManager en RaceManager (si no, no habrá derrota ni victoria).", this);
+
+        SetupBabyGoal();
 
         switch (startMode)
         {
@@ -112,6 +134,34 @@ public class RaceManager : MonoBehaviour
                 Debug.Log("[Carrera] Modo Manual: el reloj no corre hasta que algo llame a RaceManager.BeginRace().", this);
                 break;
         }
+    }
+
+    void SetupBabyGoal()
+    {
+        if (!requireAllBabies) return;
+
+        if (passengers == null) passengers = FindFirstObjectByType<StrollerPassengers>();
+        if (passengers == null)
+        {
+            Debug.LogWarning($"{name}: 'Require All Babies' está activo pero no encontré el StrollerPassengers: no se podrá ganar. Arrástralo al campo 'Passengers'.", this);
+            return;
+        }
+
+        RequiredBabies = requiredBabies > 0 ? requiredBabies : Baby.All.Count;
+        if (RequiredBabies > passengers.Capacity)
+        {
+            Debug.LogWarning($"{name}: se exigen {RequiredBabies} bebés pero la carriola solo tiene {passengers.Capacity} asientos. Exigiré {passengers.Capacity}. Agrega asientos o baja 'Required Babies'.", this);
+            RequiredBabies = passengers.Capacity;
+        }
+        if (RequiredBabies == 0)
+            Debug.LogWarning($"{name}: no hay bebés en la escena, así que no se exige ninguno.", this);
+        Debug.Log($"[Carrera] Para ganar: cruzar la meta final con {RequiredBabies} bebé(s) a bordo.", this);
+    }
+
+    void HandleDenied()
+    {
+        if (lapBonus > 0f) AddTime(lapBonus);
+        OnNeedBabies?.Invoke(MissingBabies);
     }
 
     void HandleCountdownFinished()
