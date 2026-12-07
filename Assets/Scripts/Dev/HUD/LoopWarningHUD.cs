@@ -6,7 +6,6 @@ using UnityEngine.UI;
 /// <summary>
 /// Aviso de loop en pantalla: banner "¡LOOP en N m!" con una pista de qué hacer y una barra de velocidad
 /// con una raya roja en la velocidad mínima. Solo se ve dentro de una LoopWarningZone.
-/// Ponlo en un objeto del Canvas con CanvasGroup que contenga el banner y la barra.
 /// </summary>
 public class LoopWarningHUD : MonoBehaviour
 {
@@ -59,7 +58,7 @@ public class LoopWarningHUD : MonoBehaviour
             else if (controller.IsTurboActive) hintText.text = "¡Turbo!";
             else if (controller.CanUseTurbo) hintText.text = "¡Pulsa Q!";
             else if (controller.HasTurboAccess) hintText.text = "Espera el turbo...";
-            else hintText.text = "Busca la leche";
+            else hintText.text = "Busca el biberón";
         }
 
         // Barra: llega hasta la velocidad máxima con turbo.

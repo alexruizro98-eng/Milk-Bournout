@@ -1,11 +1,9 @@
 using System;
 using UnityEngine;
 
-/// <summary>
-/// Detecta cuándo la carriola se sale de la pista: cuando lo que hay debajo de ella
-/// no está en el Ground Mask de StrollerController (otra layer, o nada).
-/// Va en la carriola. La UI (PlayerStatusHUD) usa IsOffTrack para avisar "Presiona R".
-/// </summary>
+// Detecta cuándo la carriola se sale de la pista
+// no está en el Ground Mask de StrollerController (otra layer, o nada).
+// Va en la carriola. La UI (PlayerStatusHUD) usa IsOffTrack para avisar "Presiona R".
 
 [RequireComponent(typeof(Rigidbody), typeof(StrollerController))]
 public class OffTrackDetector : MonoBehaviour

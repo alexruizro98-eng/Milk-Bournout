@@ -7,7 +7,7 @@ public interface IStrollerInput
     float Throttle { get; }
 
     //true mientras el botón de salto está apretado (mantener = salto más alto).
-    bool Jump { get; }
+    //bool Jump { get; }
 
     //true mientras el botón de derrape está apretado.
     bool Drift { get; }

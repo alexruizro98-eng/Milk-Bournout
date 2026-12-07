@@ -58,7 +58,7 @@ public class Baby : MonoBehaviour
     Vector3 originLocalScale;
     Vector3 baseWorldScale; // tamaño real del bebé, que debe conservar siempre
 
-    /// <summary>Todos los bebés activos de la escena (para indicadores de UI).</summary>
+    //Todos los bebés activos de la escena (para indicadores de UI).
     public static readonly System.Collections.Generic.List<Baby> All = new System.Collections.Generic.List<Baby>();
 
     void OnEnable() { All.Add(this); }
@@ -67,7 +67,7 @@ public class Baby : MonoBehaviour
     public BabyDefinition Definition => definition;
     public State CurrentState => state;
 
-    /// <summary>true si una carriola puede recogerlo ahora mismo.</summary>
+    //true si una carriola puede recogerlo ahora mismo.
     public bool CanBePickedUp =>
         state == State.Waiting || (state == State.Ejected && Time.time >= pickupAllowedTime);
 
@@ -113,7 +113,7 @@ public class Baby : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    /// <summary>La carriola lo sube a un asiento (con un saltito).</summary>
+    //La carriola lo sube a un asiento (con un saltito)
     public void BoardSeat(Transform seat, float travelTime)
     {
         StopAllCoroutines();
@@ -123,7 +123,7 @@ public class Baby : MonoBehaviour
 
         if (!rb.isKinematic)
         {
-            rb.linearVelocity = Vector3.zero; // Unity 2022 o anterior: rb.velocity
+            rb.linearVelocity = Vector3.zero; 
             rb.angularVelocity = Vector3.zero;
         }
         rb.isKinematic = true;
@@ -139,7 +139,7 @@ public class Baby : MonoBehaviour
         StartCoroutine(MoveToSeat(seat, travelTime));
     }
 
-    /// <summary>Sale expulsado con la velocidad dada. No colisiona con la carriola de la que salió.</summary>
+    //Sale expulsado con la velocidad dada. No colisiona con la carriola de la que salió.
     public void Eject(Vector3 velocity, Collider[] strollerColliders, float pickupDelay, float lifetime)
     {
         StopAllCoroutines();
@@ -176,7 +176,7 @@ public class Baby : MonoBehaviour
         Squash(ejectStretch); // salta con un estirón y se asienta con rebote elástico
     }
 
-    /// <summary>Vuelve a su sitio original, esperando en la pista como al empezar.</summary>
+    //Vuelve a su sitio original, esperando en la pista como al empezar.
     public void ResetToOrigin()
     {
         StopAllCoroutines();
@@ -185,7 +185,7 @@ public class Baby : MonoBehaviour
 
         if (!rb.isKinematic)
         {
-            rb.linearVelocity = Vector3.zero; // Unity 2022 o anterior: rb.velocity
+            rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
         rb.isKinematic = true;
@@ -199,7 +199,7 @@ public class Baby : MonoBehaviour
         SetColliders(solid: false, trigger: true);
     }
 
-    /// <summary>Deformación elástica: positivo = se estira (alto), negativo = se aplasta. Vuelve a la normalidad solo.</summary>
+    //Deformación elástica: positivo = se estira (alto), negativo = se aplasta. Vuelve a la normalidad solo.
     public void Squash(float amount)
     {
         if (visual == null) return;

@@ -6,7 +6,6 @@ using UnityEngine;
 /// El reloj de la carrera y su objetivo: completa las vueltas antes de que se acabe el tiempo.
 /// Cada punto de control cruzado SUMA tiempo (como en los arcades de carreras), así el reloj no es una condena
 /// sino un ritmo que hay que mantener. Si llega a cero: derrota. Si completas las vueltas: victoria.
-/// Ponlo en un objeto vacío "RaceManager".
 /// </summary>
 public class RaceManager : MonoBehaviour
 {
@@ -52,21 +51,21 @@ public class RaceManager : MonoBehaviour
 
     public State Current { get; private set; } = State.Waiting;
 
-    /// <summary>Bebés que hay que llevar a bordo al cruzar la meta final.</summary>
+    //Bebés que hay que llevar a bordo al cruzar la meta final.
     public int RequiredBabies { get; private set; }
     public int BabiesAboard => passengers != null ? passengers.Count : 0;
     public int MissingBabies => Mathf.Max(0, RequiredBabies - BabiesAboard);
     public bool HasAllBabies => !requireAllBabies || (passengers != null && BabiesAboard >= RequiredBabies);
 
-    /// <summary>La meta final se cruzó sin todos los bebés. Parámetro: cuántos faltaban.</summary>
+    //La meta final se cruzó sin todos los bebés. Parámetro: cuántos faltaban
     public event Action<int> OnNeedBabies;
-    /// <summary>Tiempo que queda.</summary>
+    //Tiempo que queda
     public float Remaining { get; private set; }
-    /// <summary>Tiempo transcurrido desde que empezó la carrera.</summary>
+    //Tiempo transcurrido desde que empezó la carrera.
     public float Elapsed { get; private set; }
 
     public event Action OnRaceStarted;
-    /// <summary>Segundos añadidos al reloj.</summary>
+    //Segundos añadidos al reloj.
     public event Action<float> OnTimeBonus;
     public event Action OnFinished;
     public event Action OnTimeUp;
@@ -75,7 +74,7 @@ public class RaceManager : MonoBehaviour
     {
         if (timeLimit <= 0f)
         {
-            Debug.LogWarning($"{name}: 'Time Limit' valía {timeLimit}; lo puse en 300 s (5:00).", this);
+            //Debug.LogWarning($"{name}: 'Time Limit' valía {timeLimit}; lo puse en 300 s (5:00).", this);
             timeLimit = 300f;
         }
         Remaining = timeLimit;
@@ -107,8 +106,8 @@ public class RaceManager : MonoBehaviour
 
     void Start()
     {
-        if (laps == null) Debug.LogWarning($"{name}: asigna el LapTracker en RaceManager.", this);
-        if (gameOver == null) Debug.LogWarning($"{name}: asigna el GameOverManager en RaceManager (si no, no habrá derrota ni victoria).", this);
+       // if (laps == null) Debug.LogWarning($"{name}: asigna el LapTracker en RaceManager.", this);
+       // if (gameOver == null) Debug.LogWarning($"{name}: asigna el GameOverManager en RaceManager (si no, no habrá derrota ni victoria).", this);
 
         SetupBabyGoal();
 
@@ -117,7 +116,7 @@ public class RaceManager : MonoBehaviour
             case StartMode.WhenCountdownEnds:
                 if (countdown == null)
                 {
-                    Debug.LogWarning($"{name}: no encontré el CountdownManager; arrancaré cuando la carriola se mueva.", this);
+                    //Debug.LogWarning($"{name}: no encontré el CountdownManager; arrancaré cuando la carriola se mueva.", this);
                     startMode = StartMode.WhenPlayerMoves;
                     goto case StartMode.WhenPlayerMoves;
                 }
@@ -128,7 +127,7 @@ public class RaceManager : MonoBehaviour
                 break;
             case StartMode.WhenPlayerMoves:
                 if (stroller == null) stroller = FindFirstObjectByType<StrollerController>();
-                if (stroller == null) Debug.LogWarning($"{name}: modo WhenPlayerMoves pero no encontré la carriola. Arrástrala al campo 'Stroller'.", this);
+               // if (stroller == null) Debug.LogWarning($"{name}: modo WhenPlayerMoves pero no encontré la carriola. Arrástrala al campo 'Stroller'.", this);
                 break;
             case StartMode.Manual:
                 Debug.Log("[Carrera] Modo Manual: el reloj no corre hasta que algo llame a RaceManager.BeginRace().", this);
@@ -141,11 +140,11 @@ public class RaceManager : MonoBehaviour
         if (!requireAllBabies) return;
 
         if (passengers == null) passengers = FindFirstObjectByType<StrollerPassengers>();
-        if (passengers == null)
-        {
-            Debug.LogWarning($"{name}: 'Require All Babies' está activo pero no encontré el StrollerPassengers: no se podrá ganar. Arrástralo al campo 'Passengers'.", this);
-            return;
-        }
+       // if (passengers == null)
+       // {
+       //     Debug.LogWarning($"{name}: 'Require All Babies' está activo pero no encontré el StrollerPassengers: no se podrá ganar. Arrástralo al campo 'Passengers'.", this);
+      //      return;
+       // }
 
         RequiredBabies = requiredBabies > 0 ? requiredBabies : Baby.All.Count;
         if (RequiredBabies > passengers.Capacity)
@@ -226,7 +225,7 @@ public class RaceManager : MonoBehaviour
         if (gameOver != null) gameOver.Finish();
     }
 
-    /// <summary>Suma segundos al reloj (solo mientras la carrera está en marcha).</summary>
+    //Suma segundos al reloj (solo mientras la carrera está en marcha).
     public void AddTime(float seconds)
     {
         if (Current != State.Racing || seconds <= 0f) return;
@@ -234,7 +233,7 @@ public class RaceManager : MonoBehaviour
         OnTimeBonus?.Invoke(seconds);
     }
 
-    /// <summary>Resta segundos al reloj (penalización). Si llega a cero, derrota en el siguiente frame.</summary>
+    //Resta segundos al reloj (penalización). Si llega a cero, derrota en el siguiente frame.
     public void RemoveTime(float seconds)
     {
         if (Current != State.Racing || seconds <= 0f) return;

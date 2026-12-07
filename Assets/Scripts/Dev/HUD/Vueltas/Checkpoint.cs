@@ -2,7 +2,6 @@ using UnityEngine;
 
 /// <summary>
 /// Un punto de control (o la línea de meta/salida, que es el índice 0 en LapTracker).
-/// Colócalo SOBRE la pista, con la flecha azul (eje Z) apuntando en el sentido de la carrera.
 /// Necesita un BoxCollider con "Is Trigger" que ocupe todo el ancho de la pista:
 ///   Size ≈ (ancho de pista, 6, 1)   Center Y ≈ 3   (para que el objeto quede a nivel del suelo).
 /// No decide nada: avisa al LapTracker cuando la carriola lo cruza.
@@ -10,7 +9,7 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider))]
 public class Checkpoint : MonoBehaviour
 {
-    [Tooltip("Dónde reaparece la carriola si se atora o se cae después de pasar por aquí. Vacío = este mismo objeto.")]
+    [Tooltip("Dónde reaparece la carriola si se atora o se cae después de pasar por aquí.")]
     [SerializeField] Transform respawnPoint;
     [Tooltip("Metros sobre el punto de reaparición (para no nacer incrustada en el suelo).")]
     [SerializeField] float respawnHeight = 0.6f;

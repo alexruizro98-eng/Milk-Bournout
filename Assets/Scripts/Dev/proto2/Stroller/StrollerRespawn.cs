@@ -20,8 +20,8 @@ public class StrollerRespawn : MonoBehaviour
     [Tooltip("Metros por debajo de la altura inicial a los que se considera que cayó del mapa.")]
     [SerializeField] float fallDistance = 20f;
 
-    [Header("Vueltas (opcional)")]
-    [Tooltip("Si lo asignas, reaparece en el último punto de control cruzado en lugar de en la salida.")]
+    [Header("Vueltas")]
+    [Tooltip("reaparece en el último punto de control cruzado en lugar de en la salida.")]
     [SerializeField] LapTracker lapTracker;
 
     Rigidbody rb;
@@ -69,7 +69,7 @@ public class StrollerRespawn : MonoBehaviour
     bool IsStuck(float dt)
     {
         // Velocidad total (con componente vertical): en la subida de un loop la velocidad horizontal puede ser ~0.
-        Vector3 velocity = rb.linearVelocity; // Unity 2022 o anterior: rb.velocity
+        Vector3 velocity = rb.linearVelocity; 
 
         bool tryingToMove = Mathf.Abs(input.Throttle) > 0.1f;
         if (tryingToMove && velocity.magnitude < stuckSpeed)

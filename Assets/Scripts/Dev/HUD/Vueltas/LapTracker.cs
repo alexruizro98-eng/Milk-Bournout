@@ -12,7 +12,7 @@ public class LapTracker : MonoBehaviour
     [Tooltip("En orden de recorrido. [0] = línea de meta/salida. Mínimo 2.")]
     [SerializeField] Checkpoint[] checkpoints;
     [SerializeField] int totalLaps = 3;
-    [Tooltip("Escribe en la consola por qué se acepta o se ignora cada cruce. Útil mientras montas la pista.")]
+    [Tooltip("Escribe en la consola por qué se acepta o se ignora cada cruce.")]
     [SerializeField] bool logDebug = true;
 
     int next = 1;            // índice del siguiente punto que debe cruzar
@@ -27,22 +27,23 @@ public class LapTracker : MonoBehaviour
     public float CurrentLapTime => lapTimer;
     public float BestLapTime { get; private set; } = -1f;
     public float LastLapTime { get; private set; } = -1f;
-    /// <summary>Puntos de control intermedios ya cruzados en esta vuelta.</summary>
+
+    //Puntos de control intermedios ya cruzados en esta vuelta
     public int PassedThisLap => next == 0 ? checkpoints.Length - 1 : next - 1;
     public int CheckpointsPerLap => checkpoints.Length - 1;
     public Checkpoint Next => checkpoints != null && checkpoints.Length > 0 ? checkpoints[next] : null;
 
-    /// <summary>(índice del punto, cuántos intermedios van en esta vuelta). El índice 0 es la meta.</summary>
+    //(índice del punto, cuántos intermedios van en esta vuelta). El índice 0 es la meta.
     public event Action<int, int> OnCheckpointReached;
-    /// <summary>(vuelta completada, tiempo de esa vuelta).</summary>
+    //(vuelta completada, tiempo de esa vuelta).
     public event Action<int, float> OnLapCompleted;
     public event Action OnFinished;
-    /// <summary>Se cruzó la meta de la última vuelta pero no se cumple la condición (p. ej. faltan bebés): hay que dar otra vuelta.</summary>
+    //Se cruzó la meta de la última vuelta pero no se cumple la condición (p. ej. faltan bebés): hay que dar otra vuelta.
     public event Action OnFinishDenied;
 
-    /// <summary>Condición extra para terminar la carrera. Si devuelve false al cruzar la meta final, no se gana todavía.</summary>
+    //Condición extra para terminar la carrera. Si devuelve false al cruzar la meta final, no se gana todavía.
     public Func<bool> FinishCondition;
-    /// <summary>Se cruzó un punto que no tocaba: te saltaste uno. Parámetro: el punto que faltaba.</summary>
+    //Se cruzó un punto que no tocaba: te saltaste uno. Parámetro: el punto que faltaba.
     public event Action<Checkpoint> OnMissedCheckpoint;
 
     void Awake()
@@ -71,7 +72,7 @@ public class LapTracker : MonoBehaviour
         lapTimer = 0f;
     }
 
-    /// <summary>Posición donde reaparecer: el último punto de control cruzado. false si aún no pasó por ninguno.</summary>
+    //Posición donde reaparecer: el último punto de control cruzado. false si aún no pasó por ninguno.
     public bool TryGetRespawnPose(out Vector3 position, out Quaternion rotation)
     {
         if (lastPassed >= 0)
@@ -154,7 +155,7 @@ public class LapTracker : MonoBehaviour
         if (logDebug) Debug.Log("[Vueltas] " + message, this);
     }
 
-    /// <summary>Resumen del estado para el panel de depuración.</summary>
+    //Resumen del estado para el panel de depuración
     public string DebugSummary()
     {
         int ok = 0;
@@ -165,7 +166,7 @@ public class LapTracker : MonoBehaviour
     static bool MovingForward(Checkpoint cp, StrollerController stroller)
     {
         Rigidbody rb = stroller.GetComponent<Rigidbody>();
-        Vector3 dir = rb != null && rb.linearVelocity.sqrMagnitude > 0.25f ? rb.linearVelocity : stroller.transform.forward; // Unity 2022: rb.velocity
+        Vector3 dir = rb != null && rb.linearVelocity.sqrMagnitude > 0.25f ? rb.linearVelocity : stroller.transform.forward; 
         return Vector3.Dot(dir, cp.transform.forward) > 0f;
     }
 }

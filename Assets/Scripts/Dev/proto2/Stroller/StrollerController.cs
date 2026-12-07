@@ -24,9 +24,17 @@ public class StrollerController : MonoBehaviour
     bool grounded;
     Vector3 groundNormal = Vector3.up;
     float timeSinceGround;
-    bool jumpRequested;
-    bool prevJumpHeld;
+    //bool jumpRequested;
+    //bool prevJumpHeld;
     bool drifting;
+
+    // Patinazo (pañal): mientras dura, casi no hay agarre lateral, el volante responde menos y la carriola gira sola.
+    float slipTimer;
+    float slipDuration;
+    float slipGripMultiplier = 1f;
+    float slipSteerMultiplier = 1f;
+    float slipSpin;
+    float slipSpinDir = 1f;
     float driftDirection;
     bool turboRequested;
     bool prevTurboHeld;
@@ -57,6 +65,36 @@ public class StrollerController : MonoBehaviour
     /// <summary>Layers que cuentan como pista. Lo usan otros scripts (OffTrackDetector) para no duplicar el dato.</summary>
     public LayerMask GroundMask => groundMask;
     public bool IsDrifting => drifting;
+
+    public bool IsSlipping => slipTimer > 0f;
+
+    /// <summary>1 al empezar el patinazo, 0 al terminar (para HUD o efectos).</summary>
+    public float SlipFraction => slipDuration > 0f ? Mathf.Clamp01(slipTimer / slipDuration) : 0f;
+
+    /// <summary>Se dispara al empezar un patinazo.</summary>
+    public event System.Action OnSlipStarted;
+
+    /// <summary>
+    /// Hace patinar la carriola. gripMultiplier: 0 = hielo, 1 = normal. steerMultiplier: cuánto responde el volante.
+    /// spinSpeed: grados/segundo de giro involuntario (se va apagando). Si ya patina, no se reinicia.
+    /// </summary>
+    public bool Slip(float duration, float gripMultiplier = 0.08f, float steerMultiplier = 0.35f, float spinSpeed = 220f)
+    {
+        if (slipTimer > 0f || duration <= 0f) return false;
+
+        slipTimer = slipDuration = duration;
+        slipGripMultiplier = Mathf.Clamp01(gripMultiplier);
+        slipSteerMultiplier = Mathf.Clamp01(steerMultiplier);
+        slipSpin = spinSpeed;
+
+        // Gira hacia donde el jugador ya estaba girando; si va recto, al azar.
+        float steer = input != null ? input.Steer : 0f;
+        slipSpinDir = Mathf.Abs(steer) > 0.1f ? Mathf.Sign(steer) : (Random.value < 0.5f ? -1f : 1f);
+
+        drifting = false;
+        OnSlipStarted?.Invoke();
+        return true;
+    }
     /// <summary>-1 = derrapa a la izquierda, 1 = a la derecha, 0 = no derrapa.</summary>
     public float DriftDirection => drifting ? driftDirection : 0f;
 
@@ -71,8 +109,9 @@ public class StrollerController : MonoBehaviour
     {
         forwardSpeed = 0f;
         drifting = false;
+        slipTimer = 0f;
         turboTimer = 0f;
-        jumpRequested = false;
+        //jumpRequested = false;
         groundNormal = Vector3.up;
         timeSinceGround = 10f;
     }
@@ -126,9 +165,9 @@ public class StrollerController : MonoBehaviour
     // Salto y turbo se leen en Update para no perder pulsaciones cortas entre pasos de física.
     void Update()
     {
-        bool jumpHeld = input.Jump;
-        if (jumpHeld && !prevJumpHeld) jumpRequested = true;
-        prevJumpHeld = jumpHeld;
+       // bool jumpHeld = input.Jump;
+       // if (jumpHeld && !prevJumpHeld) jumpRequested = true;
+       // prevJumpHeld = jumpHeld;
 
         bool turboHeld = input.Turbo;
         if (turboHeld && !prevTurboHeld) turboRequested = true;
@@ -139,23 +178,25 @@ public class StrollerController : MonoBehaviour
     {
         float dt = Time.fixedDeltaTime;
 
+        if (slipTimer > 0f) slipTimer -= dt;
+
         CheckGround(dt);
         UpdateDrift();
         UpdateTurbo(dt);
 
-        Vector3 velocity = rb.linearVelocity; // Unity 2022 o anterior: rb.velocity
+        Vector3 velocity = rb.linearVelocity; 
 
         if (grounded)
             velocity = GroundMovement(velocity, dt);
 
         // Salto: impulso en la dirección de la normal de la superficie (en suelo plano = hacia arriba).
-        if (jumpRequested && grounded)
-        {
-            float normalSpeed = Vector3.Dot(velocity, groundNormal);
-            if (normalSpeed <= 0.1f)
-                velocity += groundNormal * (stats.jumpVelocity - normalSpeed);
-        }
-        jumpRequested = false;
+      //  if (jumpRequested && grounded)
+        //{
+         //   float normalSpeed = Vector3.Dot(velocity, groundNormal);
+         //   if (normalSpeed <= 0.1f)
+         //       velocity += groundNormal * (stats.jumpVelocity - normalSpeed);
+       // }
+       // jumpRequested = false;
 
         // Sobre una superficie: adherencia hacia ella (suelo, pared o techo).
         // En el aire, o justo al saltar: gravedad normal del mundo.
@@ -233,6 +274,7 @@ public class StrollerController : MonoBehaviour
         forwardSpeed = Mathf.MoveTowards(forwardSpeed, target, rate * dt);
 
         float grip = drifting ? stats.driftGrip : stats.lateralGrip;
+        if (slipTimer > 0f) grip *= slipGripMultiplier;
         lateralSpeed = Mathf.MoveTowards(lateralSpeed, 0f, grip * dt);
 
         return fwd * forwardSpeed
@@ -242,7 +284,7 @@ public class StrollerController : MonoBehaviour
 
     void UpdateDrift()
     {
-        bool wantsDrift = input.Drift;
+        bool wantsDrift = input.Drift && slipTimer <= 0f;
 
         if (!drifting)
         {
@@ -286,9 +328,15 @@ public class StrollerController : MonoBehaviour
             steer = driftDirection * Mathf.Lerp(stats.driftMinSteer, stats.driftMaxSteer, t);
         }
 
+        if (slipTimer > 0f) steer *= slipSteerMultiplier;
+
         float speedFactor = Mathf.Clamp01(Mathf.Abs(forwardSpeed) / stats.fullTurnSpeed);
         float reverseSign = forwardSpeed >= 0f ? 1f : -1f;
         float yawDegrees = steer * stats.turnSpeed * speedFactor * reverseSign * dt; // giro de este paso
+
+        // Giro involuntario del patinazo: fuerte al inicio y se apaga al terminar.
+        if (slipTimer > 0f && grounded)
+            yawDegrees += slipSpinDir * slipSpin * SlipFraction * speedFactor * dt;
 
         Quaternion current = rb.rotation;
 

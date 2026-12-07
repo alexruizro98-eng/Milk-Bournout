@@ -8,7 +8,6 @@ using UnityEngine.UI;
 ///   - Sin item: biberón vacío y tecla apagada.
 ///   - Con item: biberón con leche, Q brillando (pulsa) y segundos restantes.
 ///   - Últimos segundos: la leche y el número parpadean en rojo.
-/// Ponlo en el objeto raíz del biberón (con CanvasGroup).
 /// </summary>
 public class TurboHUD : MonoBehaviour
 {

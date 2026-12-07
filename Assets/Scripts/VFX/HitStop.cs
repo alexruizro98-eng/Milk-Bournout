@@ -4,7 +4,6 @@ using UnityEngine;
 /// <summary>
 /// Congela el juego una fracción de segundo para dar peso a un golpe (hit-stop).
 /// Uso desde cualquier script:  HitStop.Do(0.07f);
-/// No necesitas ponerlo en la escena: crea su propio ayudante. Solo cuenta si el juego corre normal (no pausa ni derrota).
 /// </summary>
 public static class HitStop
 {
@@ -40,7 +39,7 @@ public static class HitStop
         active = false;
     }
 
-    /// <summary>Por si cambias de escena en pleno golpe.</summary>
+    //Por si cambias de escena en pleno golpe.
     public static void Cancel()
     {
         if (active) { Time.timeScale = 1f; active = false; }
