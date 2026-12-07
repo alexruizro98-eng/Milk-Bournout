@@ -37,6 +37,11 @@ public class LapTracker : MonoBehaviour
     /// <summary>(vuelta completada, tiempo de esa vuelta).</summary>
     public event Action<int, float> OnLapCompleted;
     public event Action OnFinished;
+    /// <summary>Se cruzó la meta de la última vuelta pero no se cumple la condición (p. ej. faltan bebés): hay que dar otra vuelta.</summary>
+    public event Action OnFinishDenied;
+
+    /// <summary>Condición extra para terminar la carrera. Si devuelve false al cruzar la meta final, no se gana todavía.</summary>
+    public Func<bool> FinishCondition;
     /// <summary>Se cruzó un punto que no tocaba: te saltaste uno. Parámetro: el punto que faltaba.</summary>
     public event Action<Checkpoint> OnMissedCheckpoint;
 
@@ -125,8 +130,18 @@ public class LapTracker : MonoBehaviour
 
         if (done >= totalLaps)
         {
-            Finished = true;
-            OnFinished?.Invoke();
+            if (FinishCondition == null || FinishCondition())
+            {
+                Finished = true;
+                OnFinished?.Invoke();
+                return;
+            }
+
+            // No se cumple la condición: la carrera sigue y hay que repetir la vuelta (la cuenta se queda en la última).
+            Log("Meta final cruzada pero no se cumple la condición de victoria: otra vuelta.");
+            next = 1;
+            lapTimer = 0f;
+            OnFinishDenied?.Invoke();
             return;
         }
         CurrentLap++;

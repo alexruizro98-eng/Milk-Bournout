@@ -140,13 +140,41 @@ public static class TurboHudBuilder
 
     static Sprite FindSprite(string nameLower)
     {
-        foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { "Assets/Art/UI/Velocimetro" }))
+        foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { "Assets/UI/Velocimetro" }))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             if (System.IO.Path.GetFileNameWithoutExtension(path).ToLowerInvariant() == nameLower)
                 return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
         return null;
+    }
+
+
+    [MenuItem("GameObject/UI/Contador de bebés", false, 14)]
+    static void CreateBabyCounter()
+    {
+        Canvas canvas = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponentInParent<Canvas>() : null;
+        if (canvas == null) canvas = Object.FindFirstObjectByType<Canvas>();
+        if (canvas == null) { Debug.LogError("No hay ningún Canvas en la escena."); return; }
+
+        Sprite ui = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+
+        RectTransform root = Rect("BabyCounter", canvas.transform, new Vector2(260, 64));
+        Undo.RegisterCreatedObjectUndo(root.gameObject, "Crear contador de bebés");
+        root.anchorMin = root.anchorMax = root.pivot = new Vector2(0f, 1f);
+        root.anchoredPosition = new Vector2(30, -30);
+        Image bg = root.gameObject.AddComponent<Image>();
+        bg.sprite = ui; bg.type = Image.Type.Sliced; bg.color = new Color(0.08f, 0.08f, 0.12f, 0.65f); bg.raycastTarget = false;
+
+        TMP_Text txt = Label("Text", root, "BEBÉS 0/0", 34, new Vector2(250, 56), Color.white);
+
+        BabyCounterHUD hud = root.gameObject.AddComponent<BabyCounterHUD>();
+        SerializedObject so = new SerializedObject(hud);
+        so.FindProperty("passengers").objectReferenceValue = Object.FindFirstObjectByType<StrollerPassengers>();
+        so.FindProperty("race").objectReferenceValue = Object.FindFirstObjectByType<RaceManager>();
+        so.FindProperty("counterText").objectReferenceValue = txt;
+        so.ApplyModifiedProperties();
+        Selection.activeGameObject = root.gameObject;
     }
 
     // ---------- biberón ----------
