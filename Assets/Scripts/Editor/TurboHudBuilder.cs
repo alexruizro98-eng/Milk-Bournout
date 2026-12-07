@@ -31,6 +31,124 @@ public static class TurboHudBuilder
         BuildLoop(canvas, stroller, ui);
     }
 
+
+    [MenuItem("GameObject/UI/Velocímetro", false, 12)]
+    static void CreateSpeedometer()
+    {
+        Canvas canvas = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponentInParent<Canvas>() : null;
+        if (canvas == null) canvas = Object.FindFirstObjectByType<Canvas>();
+        if (canvas == null) { Debug.LogError("No hay ningún Canvas en la escena."); return; }
+        StrollerController stroller = Object.FindFirstObjectByType<StrollerController>();
+
+        RectTransform root = Rect("Speedometer", canvas.transform, new Vector2(240, 240));
+        Undo.RegisterCreatedObjectUndo(root.gameObject, "Crear velocímetro");
+        root.anchorMin = root.anchorMax = root.pivot = new Vector2(1f, 0f);
+        root.anchoredPosition = new Vector2(-30, 30);
+
+        Image face = root.gameObject.AddComponent<Image>();
+        face.sprite = LoadSprite("Assets/Art/UI/gauge_face.png"); face.raycastTarget = false;
+
+        RectTransform tick = FullRect("RequiredTick", root);
+        Image tickImg = tick.gameObject.AddComponent<Image>();
+        tickImg.sprite = LoadSprite("Assets/Art/UI/gauge_required.png"); tickImg.raycastTarget = false;
+        tick.gameObject.SetActive(false);
+
+        TMP_Text txt = Label("SpeedText", root, "0\n<size=60%>km/h</size>", 44, new Vector2(120, 90), Color.white);
+        txt.rectTransform.anchoredPosition = new Vector2(0, -50);
+
+        RectTransform needle = FullRect("Needle", root);
+        Image needleImg = needle.gameObject.AddComponent<Image>();
+        needleImg.sprite = LoadSprite("Assets/Art/UI/gauge_needle.png"); needleImg.raycastTarget = false;
+
+        SpeedometerHUD hud = root.gameObject.AddComponent<SpeedometerHUD>();
+        SerializedObject so = new SerializedObject(hud);
+        so.FindProperty("controller").objectReferenceValue = stroller;
+        so.FindProperty("needle").objectReferenceValue = needle;
+        so.FindProperty("needleImage").objectReferenceValue = needleImg;
+        so.FindProperty("requiredTick").objectReferenceValue = tick;
+        so.FindProperty("requiredTickImage").objectReferenceValue = tickImg;
+        so.FindProperty("speedText").objectReferenceValue = txt;
+        so.ApplyModifiedProperties();
+        Selection.activeGameObject = root.gameObject;
+    }
+
+    static RectTransform FullRect(string name, Transform parent)
+    {
+        RectTransform r = Rect(name, parent, Vector2.zero);
+        r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero;
+        return r;
+    }
+
+
+    [MenuItem("GameObject/UI/Velocímetro (con mi arte)", false, 13)]
+    static void CreateSpeedometerFromArt()
+    {
+        Canvas canvas = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponentInParent<Canvas>() : null;
+        if (canvas == null) canvas = Object.FindFirstObjectByType<Canvas>();
+        if (canvas == null) { Debug.LogError("No hay ningún Canvas en la escena."); return; }
+
+        Sprite fondo = FindSprite("fondo"), aguja = FindSprite("aguja"), marco = FindSprite("velocimetro");
+        if (fondo == null || aguja == null)
+        {
+            Debug.LogError("No encontré los sprites 'fondo' y 'aguja' en Assets/UI/Velocimetro (¿están importados como Sprite?).");
+            return;
+        }
+
+        StrollerController stroller = Object.FindFirstObjectByType<StrollerController>();
+
+        // El dial mide como 'fondo', escalado para que su lado mayor sea 260 px.
+        float k = 260f / Mathf.Max(fondo.rect.width, fondo.rect.height);
+        Vector2 dial = fondo.rect.size * k;
+
+        RectTransform root = Rect("Speedometer", canvas.transform, dial);
+        Undo.RegisterCreatedObjectUndo(root.gameObject, "Crear velocímetro");
+        root.anchorMin = root.anchorMax = root.pivot = new Vector2(1f, 0f);
+        root.anchoredPosition = new Vector2(-30, 30);
+
+        Image fondoImg = root.gameObject.AddComponent<Image>();
+        fondoImg.sprite = fondo; fondoImg.raycastTarget = false;
+
+        TMP_Text txt = Label("SpeedText", root, "0\n<size=60%>km/h</size>", 40, new Vector2(dial.x * 0.5f, dial.y * 0.3f), Color.white);
+        txt.rectTransform.anchoredPosition = new Vector2(0, -dial.y * 0.22f);
+
+        // La aguja usa el pivote que tiene el sprite (Sprite Editor): ahí debe estar el eje de giro.
+        RectTransform needle = Rect("Aguja", root, aguja.rect.size * k);
+        needle.pivot = new Vector2(aguja.pivot.x / aguja.rect.width, aguja.pivot.y / aguja.rect.height);
+        needle.anchoredPosition = Vector2.zero;
+        Image needleImg = needle.gameObject.AddComponent<Image>();
+        needleImg.sprite = aguja; needleImg.raycastTarget = false;
+
+        if (marco != null)
+        {
+            RectTransform frame = Rect("Marco", root, marco.rect.size * k);
+            Image fi = frame.gameObject.AddComponent<Image>();
+            fi.sprite = marco; fi.raycastTarget = false;
+            frame.gameObject.SetActive(false); // actívalo si 'Velocimetro' es un marco o adorno para poner encima
+        }
+
+        SpeedometerHUD hud = root.gameObject.AddComponent<SpeedometerHUD>();
+        SerializedObject so = new SerializedObject(hud);
+        so.FindProperty("controller").objectReferenceValue = stroller;
+        so.FindProperty("needle").objectReferenceValue = needle;
+        so.FindProperty("needleImage").objectReferenceValue = needleImg;
+        so.FindProperty("speedText").objectReferenceValue = txt;
+        so.FindProperty("usePreview").boolValue = true; // para calibrar enseguida
+        so.ApplyModifiedProperties();
+        Selection.activeGameObject = root.gameObject;
+        Debug.Log("Velocímetro creado. Calibra: en el SpeedometerHUD mueve 'Preview T' y ajusta Zero Angle / Max Angle hasta que la aguja coincida con tu dial. Luego desmarca 'Use Preview'.");
+    }
+
+    static Sprite FindSprite(string nameLower)
+    {
+        foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { "Assets/Art/UI/Velocimetro" }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (System.IO.Path.GetFileNameWithoutExtension(path).ToLowerInvariant() == nameLower)
+                return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+        return null;
+    }
+
     // ---------- biberón ----------
     static void BuildTurbo(Canvas canvas, StrollerController stroller, Sprite back, Sprite milk, Sprite ui)
     {
