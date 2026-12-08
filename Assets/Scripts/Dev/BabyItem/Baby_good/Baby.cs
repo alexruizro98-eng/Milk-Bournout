@@ -44,8 +44,33 @@ public class Baby : MonoBehaviour
     [Tooltip("Cuántas oscilaciones da el rebote.")]
     [SerializeField] float springBounces = 2.5f;
 
+    [Header("Pose sentado (solo afecta al modelo, no al bebé)")]
+    [Tooltip("Mueve el modelo, en metros del mundo, respecto al asiento. Y negativo lo hunde en la carriola. Empieza en 0.")]
+    [SerializeField] Vector3 sitOffset = Vector3.zero;
+    [Tooltip("Giro del modelo sobre el eje vertical (grados). 180 = mira hacia el otro lado.")]
+    [SerializeField] float sitYaw = 0f;
+    [Tooltip("Se recarga hacia atrás (grados).")]
+    [SerializeField] float sitTiltBack = 0f;
+    [Tooltip("Altura al sentarse (1 = normal, 0.85 = 15 % más bajo).")]
+    [SerializeField][Range(0.5f, 1f)] float sitHeightScale = 1f;
+
+    [Header("Estabilidad")]
+    [Tooltip("A bordo, por debajo de esta fracción de estabilidad (0..1) el bebé empieza a tambalearse.")]
+    [Range(0f, 1f)]
+    [SerializeField] float wobbleStart = 0.55f;
+    [Tooltip("Inclinación máxima del tambaleo (grados) cuando está a punto de caerse.")]
+    [SerializeField] float wobbleMaxAngle = 22f;
+    [Tooltip("Oscilaciones por segundo del tambaleo al empezar y al estar a punto de caer.")]
+    [SerializeField] Vector2 wobbleFrequency = new Vector2(1.2f, 3.5f);
+
     Vector3 visualBase = Vector3.one;
+    Vector3 activeBase = Vector3.one; // visualBase con la pose actual (sentado o de pie)
+    Vector3 visualHome;               // posición local original del pivote del modelo
+    Vector3 posePosition;             // posición local actual del pivote (sentado o de pie)
+    Quaternion poseRotation = Quaternion.identity;
     Coroutine springRoutine;
+    float stability;
+    float wobblePhase;
 
     Rigidbody rb;
     Collider[] colliders; // TODOS los colliders del bebé y sus hijos: los sólidos y los triggers
@@ -58,7 +83,7 @@ public class Baby : MonoBehaviour
     Vector3 originLocalScale;
     Vector3 baseWorldScale; // tamaño real del bebé, que debe conservar siempre
 
-    //Todos los bebés activos de la escena (para indicadores de UI).
+    /// <summary>Todos los bebés activos de la escena (para indicadores de UI).</summary>
     public static readonly System.Collections.Generic.List<Baby> All = new System.Collections.Generic.List<Baby>();
 
     void OnEnable() { All.Add(this); }
@@ -67,7 +92,27 @@ public class Baby : MonoBehaviour
     public BabyDefinition Definition => definition;
     public State CurrentState => state;
 
-    //true si una carriola puede recogerlo ahora mismo.
+    /// <summary>Estabilidad máxima (de su BabyDefinition; 100 si no tiene).</summary>
+    public float MaxStability => definition != null && definition.maxStability > 0f ? definition.maxStability : 100f;
+    /// <summary>Estabilidad actual: baja con rampas, derrapes y patinazos; al llegar a 0 se cae de la carriola.</summary>
+    public float Stability => stability;
+    public float Stability01 => Mathf.Clamp01(stability / MaxStability);
+
+    /// <summary>Resta estabilidad (solo importa a bordo). Devuelve la que queda.</summary>
+    public float DrainStability(float amount)
+    {
+        stability = Mathf.Clamp(stability - amount, 0f, MaxStability);
+        return stability;
+    }
+
+    /// <summary>Recupera estabilidad. Devuelve la que hay ahora.</summary>
+    public float RestoreStability(float amount)
+    {
+        stability = Mathf.Clamp(stability + amount, 0f, MaxStability);
+        return stability;
+    }
+
+    /// <summary>true si una carriola puede recogerlo ahora mismo.</summary>
     public bool CanBePickedUp =>
         state == State.Waiting || (state == State.Ejected && Time.time >= pickupAllowedTime);
 
@@ -75,6 +120,7 @@ public class Baby : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         baseWorldScale = transform.lossyScale;
+        stability = MaxStability;
         colliders = GetComponentsInChildren<Collider>(true);
 
         SetupVisual();
@@ -102,6 +148,8 @@ public class Baby : MonoBehaviour
 
     void Update()
     {
+        if (state == State.Riding) { UpdateWobble(); return; }
+
         // Un bebé expulsado que nadie recoge desaparece.
         if (state != State.Ejected) return;
 
@@ -113,17 +161,20 @@ public class Baby : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    //La carriola lo sube a un asiento (con un saltito)
+    /// <summary>La carriola lo sube a un asiento (con un saltito).</summary>
     public void BoardSeat(Transform seat, float travelTime)
     {
         StopAllCoroutines();
         springRoutine = null;
+        SetPose(seated: true);
         ResetDeform();
+        stability = MaxStability;
+        wobblePhase = Random.value * 6.28f;
         state = State.Riding;
 
         if (!rb.isKinematic)
         {
-            rb.linearVelocity = Vector3.zero; 
+            rb.linearVelocity = Vector3.zero; // Unity 2022 o anterior: rb.velocity
             rb.angularVelocity = Vector3.zero;
         }
         rb.isKinematic = true;
@@ -139,11 +190,13 @@ public class Baby : MonoBehaviour
         StartCoroutine(MoveToSeat(seat, travelTime));
     }
 
-    //Sale expulsado con la velocidad dada. No colisiona con la carriola de la que salió.
+    /// <summary>Sale expulsado con la velocidad dada. No colisiona con la carriola de la que salió.</summary>
     public void Eject(Vector3 velocity, Collider[] strollerColliders, float pickupDelay, float lifetime)
     {
         StopAllCoroutines();
         springRoutine = null;
+        SetPose(seated: false); // se levanta
+        ResetDeform(); // quita el tambaleo
         state = State.Ejected;
 
         // Se suelta conservando posición y giro, y se le devuelve su tamaño original de forma explícita.
@@ -176,16 +229,18 @@ public class Baby : MonoBehaviour
         Squash(ejectStretch); // salta con un estirón y se asienta con rebote elástico
     }
 
-    //Vuelve a su sitio original, esperando en la pista como al empezar.
+    /// <summary>Vuelve a su sitio original, esperando en la pista como al empezar.</summary>
     public void ResetToOrigin()
     {
         StopAllCoroutines();
         springRoutine = null;
+        SetPose(seated: false);
         ResetDeform();
+        stability = MaxStability;
 
         if (!rb.isKinematic)
         {
-            rb.linearVelocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero; // Unity 2022 o anterior: rb.velocity
             rb.angularVelocity = Vector3.zero;
         }
         rb.isKinematic = true;
@@ -199,7 +254,7 @@ public class Baby : MonoBehaviour
         SetColliders(solid: false, trigger: true);
     }
 
-    //Deformación elástica: positivo = se estira (alto), negativo = se aplasta. Vuelve a la normalidad solo.
+    /// <summary>Deformación elástica: positivo = se estira (alto), negativo = se aplasta. Vuelve a la normalidad solo.</summary>
     public void Squash(float amount)
     {
         if (visual == null) return;
@@ -236,6 +291,9 @@ public class Baby : MonoBehaviour
 
         visual = pivot;
         visualBase = pivot.localScale;
+        activeBase = visualBase;
+        visualHome = pivot.localPosition;
+        posePosition = visualHome;
     }
 
     IEnumerator Spring(float amount)
@@ -259,12 +317,56 @@ public class Baby : MonoBehaviour
         d = Mathf.Clamp(d, -0.8f, 1.5f);
         float y = 1f + d;
         float xz = 1f / Mathf.Sqrt(y);
-        visual.localScale = new Vector3(visualBase.x * xz, visualBase.y * y, visualBase.z * xz);
+        visual.localScale = new Vector3(activeBase.x * xz, activeBase.y * y, activeBase.z * xz);
     }
 
     void ResetDeform()
     {
-        if (visual != null) visual.localScale = visualBase;
+        if (visual == null) return;
+        visual.localScale = activeBase;
+        visual.localRotation = poseRotation;
+        visual.localPosition = posePosition;
+    }
+
+    // Pose del modelo: sentado (con offset, giro, recargado y más bajo) o de pie. No toca el objeto raíz del bebé.
+    void SetPose(bool seated)
+    {
+        if (!seated)
+        {
+            activeBase = visualBase;
+            poseRotation = Quaternion.identity;
+            posePosition = visualHome;
+            return;
+        }
+
+        activeBase = new Vector3(visualBase.x, visualBase.y * sitHeightScale, visualBase.z);
+        poseRotation = Quaternion.Euler(-sitTiltBack, sitYaw, 0f);
+
+        // 'sitOffset' está en metros del mundo: se convierte a unidades locales del bebé.
+        Vector3 scale = transform.lossyScale;
+        Vector3 local = new Vector3(
+            Mathf.Approximately(scale.x, 0f) ? 0f : sitOffset.x / scale.x,
+            Mathf.Approximately(scale.y, 0f) ? 0f : sitOffset.y / scale.y,
+            Mathf.Approximately(scale.z, 0f) ? 0f : sitOffset.z / scale.z);
+        posePosition = visualHome + local;
+    }
+
+    // Tambaleo a bordo: más fuerte y rápido mientras menos estabilidad le queda.
+    void UpdateWobble()
+    {
+        if (visual == null) return;
+
+        float k = wobbleStart <= 0f ? 0f : Mathf.Clamp01(1f - Stability01 / wobbleStart);
+        if (k <= 0f)
+        {
+            visual.localRotation = poseRotation;
+            return;
+        }
+
+        wobblePhase += Time.deltaTime * Mathf.Lerp(wobbleFrequency.x, wobbleFrequency.y, k) * 6.2832f;
+        float side = Mathf.Sin(wobblePhase) * wobbleMaxAngle * k;
+        float fore = Mathf.Sin(wobblePhase * 0.73f + 1.3f) * wobbleMaxAngle * 0.5f * k;
+        visual.localRotation = poseRotation * Quaternion.Euler(fore, 0f, side);
     }
 
     void OnCollisionEnter(Collision collision)
