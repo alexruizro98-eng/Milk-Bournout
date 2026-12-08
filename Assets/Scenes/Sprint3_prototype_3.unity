@@ -26082,7 +26082,7 @@ MonoBehaviour:
   positionSmoothing: 8
   tiltSmoothing: 4
   headingSmoothing: 6
-  controller: {fileID: 0}
+  controller: {fileID: 1659903251392294145}
   speedFovBoost: 8
   turboFovBoost: 14
   fovSmoothing: 6

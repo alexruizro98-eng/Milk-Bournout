@@ -44037,7 +44037,7 @@ MonoBehaviour:
   speedFovBoost: 8
   turboFovBoost: 14
   fovSmoothing: 6
-  fullSpeed: 18
+  fullSpeed: 60
 --- !u!1 &5467225004421637634
 GameObject:
   m_ObjectHideFlags: 0
@@ -45533,7 +45533,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2562167623088215196}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name: 
@@ -46487,6 +46487,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8136112900842759322}
   - component: {fileID: 8908849310024924713}
+  - component: {fileID: 8908849310024924714}
   - component: {fileID: 8908849310024924711}
   - component: {fileID: 8908849310024924710}
   - component: {fileID: 8908849310024924709}
@@ -46494,7 +46495,8 @@ GameObject:
   - component: {fileID: 8908849310024924707}
   - component: {fileID: 8908849310024924706}
   - component: {fileID: 8908849310024924705}
-  - component: {fileID: 8908849310024924714}
+  - component: {fileID: 8908849310024924716}
+  - component: {fileID: 8908849310024924715}
   m_Layer: 0
   m_Name: CarritoYBebe
   m_TagString: Untagged
@@ -46615,7 +46617,7 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  groundCheckMargin: 0.6
+  groundCheckMargin: 0.3
 --- !u!54 &8908849310024924713
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -46662,8 +46664,64 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.03691696
-  m_Center: {x: 1.7083032e-12, y: 0.033493616, z: 0.0039285896}
+  m_Radius: 0.03552716
+  m_Center: {x: -4.455267e-12, y: 0.030060768, z: -0.005716687}
+--- !u!114 &8908849310024924715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8908849310024924704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1e7cab0065f6b348a9e2466531ed72d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StrollerAudio
+  controller: {fileID: 0}
+  passengers: {fileID: 0}
+  rescueTimer: {fileID: 0}
+  followCamera: {fileID: 0}
+  engineLoop: {fileID: 0}
+  minPitch: 0.8
+  maxPitch: 1.8
+  fullSpeed: 18
+  engineVolume: 0.4
+  babyPickup: {fileID: 0}
+  babyLost: {fileID: 0}
+  turbo: {fileID: 0}
+  rescueTick: {fileID: 0}
+  tickInterval: 1
+  lostShake: 0.25
+--- !u!114 &8908849310024924716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8908849310024924704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be89ad07d868aca46b44808f2e3246d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StrollerEffects
+  controller: {fileID: 0}
+  emitPoints: []
+  fallbackOffset: {x: 0.4, y: 0.1, z: -0.6}
+  particleMaterial: {fileID: 0}
+  dustColor: {r: 0.85, g: 0.8, b: 0.7, a: 0.6}
+  dustMinSpeed: 3
+  dustMaxRate: 28
+  fullSpeed: 18
+  dustDriftBoost: 2
+  sparkColorA: {r: 1, g: 0.95, b: 0.5, a: 1}
+  sparkColorB: {r: 1, g: 0.45, b: 0.1, a: 1}
+  sparkRate: 70
+  useTrails: 1
+  trailColor: {r: 1, g: 1, b: 1, a: 0.5}
+  turboTrailColor: {r: 1, g: 0.6, b: 0.15, a: 0.8}
+  trailTime: 0.35
+  trailWidth: 0.18
 --- !u!114 &8917253380308278810
 MonoBehaviour:
   m_ObjectHideFlags: 0
