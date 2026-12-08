@@ -165,9 +165,9 @@ public class StrollerController : MonoBehaviour
     // Salto y turbo se leen en Update para no perder pulsaciones cortas entre pasos de física.
     void Update()
     {
-       // bool jumpHeld = input.Jump;
+        //bool jumpHeld = input.Jump;
        // if (jumpHeld && !prevJumpHeld) jumpRequested = true;
-       // prevJumpHeld = jumpHeld;
+        //prevJumpHeld = jumpHeld;
 
         bool turboHeld = input.Turbo;
         if (turboHeld && !prevTurboHeld) turboRequested = true;
@@ -184,15 +184,15 @@ public class StrollerController : MonoBehaviour
         UpdateDrift();
         UpdateTurbo(dt);
 
-        Vector3 velocity = rb.linearVelocity; 
+        Vector3 velocity = rb.linearVelocity; // Unity 2022 o anterior: rb.velocity
 
         if (grounded)
             velocity = GroundMovement(velocity, dt);
 
         // Salto: impulso en la dirección de la normal de la superficie (en suelo plano = hacia arriba).
-      //  if (jumpRequested && grounded)
+       // if (jumpRequested && grounded)
         //{
-         //   float normalSpeed = Vector3.Dot(velocity, groundNormal);
+        //    float normalSpeed = Vector3.Dot(velocity, groundNormal);
          //   if (normalSpeed <= 0.1f)
          //       velocity += groundNormal * (stats.jumpVelocity - normalSpeed);
        // }
