@@ -34977,19 +34977,19 @@ PrefabInstance:
     - target: {fileID: 343856537451008985, guid: cb1c193a437e8f64da6dbf4466dcf582, type: 3}
       propertyPath: cam
       value: 
-      objectReference: {fileID: 7280031223401160280}
+      objectReference: {fileID: 0}
     - target: {fileID: 343856537451008985, guid: cb1c193a437e8f64da6dbf4466dcf582, type: 3}
       propertyPath: stroller
       value: 
-      objectReference: {fileID: 8136112900842759322}
+      objectReference: {fileID: 0}
     - target: {fileID: 343856537451008985, guid: cb1c193a437e8f64da6dbf4466dcf582, type: 3}
       propertyPath: passengers
       value: 
-      objectReference: {fileID: 8908849310024924707}
+      objectReference: {fileID: 0}
     - target: {fileID: 343856537451008985, guid: cb1c193a437e8f64da6dbf4466dcf582, type: 3}
       propertyPath: rescueTimer
       value: 
-      objectReference: {fileID: 2008990781}
+      objectReference: {fileID: 0}
     - target: {fileID: 757126566707321558, guid: cb1c193a437e8f64da6dbf4466dcf582, type: 3}
       propertyPath: laps
       value: 
