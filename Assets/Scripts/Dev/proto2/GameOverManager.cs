@@ -1,3 +1,4 @@
+
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,11 +12,16 @@ using UnityEngine.SceneManagement;
 public class GameOverManager : MonoBehaviour
 {
     [SerializeField] BabyRescueTimer rescueTimer;
+
+    //para detener sonido del motor cuando pierde
+    [SerializeField] StrollerAudio strollerAudio;
+
     [Tooltip("Componentes que se desactivan al perder. Normalmente el PlayerInput de la carriola " +
              "(al desactivarlo también deja de funcionar la R de reaparecer, que pasa a reiniciar la partida).")]
     [SerializeField] Behaviour[] disableOnDefeat;
 
     public bool IsDefeated { get; private set; }
+
     /// <summary>true si el jugador completó la carrera.</summary>
     public bool IsFinished { get; private set; }
 
@@ -43,20 +49,29 @@ public class GameOverManager : MonoBehaviour
         if (IsDefeated || IsFinished) return;
         IsDefeated = true;
 
+        // Detener el sonido del motor
+        if (strollerAudio != null)
+        {
+            strollerAudio.DetenerMotor();
+        }
+
         foreach (Behaviour b in disableOnDefeat)
             if (b != null) b.enabled = false;
 
         OnDefeat?.Invoke();
     }
 
-    /// <summary>Victoria: se completó la carrera. Desactiva el control y permite reiniciar con R.</summary>
     public void Finish()
     {
         if (IsDefeated || IsFinished) return;
+
         IsFinished = true;
 
         foreach (Behaviour b in disableOnDefeat)
-            if (b != null) b.enabled = false;
+        {
+            if (b != null)
+                b.enabled = false;
+        }
     }
 
     /// <summary>Reinicia la escena actual (debe estar en File > Build Settings).</summary>

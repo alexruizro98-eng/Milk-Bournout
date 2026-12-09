@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Sonido y sacudida por eventos. Todo es opcional: los clips vacíos simplemente no suenan.
+/// Sonido y sacudida por eventos. Todo es opcional: los clips vacï¿½os simplemente no suenan.
 /// </summary>
 public class StrollerAudio : MonoBehaviour
 {
@@ -25,12 +25,14 @@ public class StrollerAudio : MonoBehaviour
     [Tooltip("Segundos entre tics cuando el rescate pasa de los 3 s; baja al acercarse el final.")]
     [SerializeField] float tickInterval = 1f;
 
-    [Header("Sacudida de cámara")]
+    [Header("Sacudida de cï¿½mara")]
     [SerializeField] float lostShake = 0.25f;
 
     AudioSource engine, sfx;
     bool prevTurbo;
     float nextTick;
+    // para detener el audio
+    bool motorDetenido = false;
 
     void Awake()
     {
@@ -46,10 +48,21 @@ public class StrollerAudio : MonoBehaviour
         if (passengers != null) { passengers.OnBabyAdded += OnAdded; passengers.OnBabyLost += OnLost; }
     }
 
-    void OnDisable()
+   void OnDisable() //modifique para agregar aca lo del motor cuando pierde
+{
+    if (passengers != null)
     {
-        if (passengers != null) { passengers.OnBabyAdded -= OnAdded; passengers.OnBabyLost -= OnLost; }
+        passengers.OnBabyAdded -= OnAdded;
+        passengers.OnBabyLost -= OnLost;
     }
+
+    // Detener el motor cuando se desactive el componente
+    if (engine != null)
+    {
+        engine.Stop();
+        engine.volume = 0f;
+    }
+}
 
     void OnAdded(Baby b) { Play(babyPickup); }
 
@@ -61,12 +74,12 @@ public class StrollerAudio : MonoBehaviour
 
     void Update()
     {
-        if (engineLoop != null && controller != null)
-        {
-            float k = Mathf.Clamp01(Mathf.Abs(controller.ForwardSpeed) / fullSpeed);
-            engine.pitch = Mathf.Lerp(minPitch, maxPitch, k);
-            engine.volume = Mathf.Lerp(engine.volume, controller.IsGrounded ? engineVolume * (0.3f + 0.7f * k) : 0.1f, 8f * Time.deltaTime);
-        }
+        if (!motorDetenido && engineLoop != null && controller != null)
+    {
+         float k = Mathf.Clamp01(Mathf.Abs(controller.ForwardSpeed) / fullSpeed);
+         engine.pitch = Mathf.Lerp(minPitch, maxPitch, k);
+        engine.volume = Mathf.Lerp(engine.volume, controller.IsGrounded ? engineVolume * (0.3f + 0.7f * k) : 0.1f, 8f * Time.deltaTime);
+    }
 
         bool t = controller != null && controller.IsTurboActive;
         if (t && !prevTurbo) Play(turbo);
@@ -78,6 +91,17 @@ public class StrollerAudio : MonoBehaviour
             nextTick = Time.time + (rescueTimer.Remaining <= 3f ? tickInterval * 0.5f : tickInterval);
         }
     }
+
+    public void DetenerMotor()
+{
+    motorDetenido = true;
+
+    if (engine != null)
+    {
+        engine.Stop();
+        engine.volume = 0f;
+    }
+}
 
     void Play(AudioClip clip) { if (clip != null) sfx.PlayOneShot(clip); }
 }

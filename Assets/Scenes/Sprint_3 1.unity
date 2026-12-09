@@ -18459,6 +18459,7 @@ MonoBehaviour:
   skipDelay: 0.6
   skipHint: {fileID: 362726486}
   prepareTimeout: 8
+  strollerAudio: {fileID: 8908849310024924715}
 --- !u!328 &953290004
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -40002,6 +40003,7 @@ MonoBehaviour:
   skipDelay: 0.6
   skipHint: {fileID: 267615260}
   prepareTimeout: 8
+  strollerAudio: {fileID: 0}
 --- !u!328 &1996159905
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -40372,7 +40374,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3447909661651134827, guid: a22781c9e059fb54ca177932c589b10a, type: 3}
       propertyPath: disableOnDefeat.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3447909661651134827, guid: a22781c9e059fb54ca177932c589b10a, type: 3}
       propertyPath: 'audioOnDefeat.Array.data[0]'
@@ -40385,7 +40387,7 @@ PrefabInstance:
     - target: {fileID: 3447909661651134827, guid: a22781c9e059fb54ca177932c589b10a, type: 3}
       propertyPath: 'disableOnDefeat.Array.data[2]'
       value: 
-      objectReference: {fileID: 2008990783}
+      objectReference: {fileID: 8908849310024924715}
     - target: {fileID: 6825403198030581274, guid: a22781c9e059fb54ca177932c589b10a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -40.29456
@@ -46720,6 +46722,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8136112900842759322}
   - component: {fileID: 8908849310024924713}
+  - component: {fileID: 8908849310024924715}
   - component: {fileID: 8908849310024924714}
   - component: {fileID: 8908849310024924711}
   - component: {fileID: 8908849310024924710}
@@ -46729,7 +46732,6 @@ GameObject:
   - component: {fileID: 8908849310024924706}
   - component: {fileID: 8908849310024924705}
   - component: {fileID: 8908849310024924716}
-  - component: {fileID: 8908849310024924715}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged

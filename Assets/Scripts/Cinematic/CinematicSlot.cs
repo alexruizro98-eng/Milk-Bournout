@@ -47,6 +47,10 @@ public class CinematicSlot : MonoBehaviour
     [Tooltip("Si el video tarda más de esto en cargar, se salta (el juego nunca se queda trabado).")]
     [SerializeField] float prepareTimeout = 8f;
 
+    //para conectar lo de la cinematica y detener el sonido del motor
+    [Header("Audio")]
+    [SerializeField] StrollerAudio strollerAudio;
+
     public bool IsPlaying { get; private set; }
     /// <summary>Se dispara al terminar o al saltarla.</summary>
     public event Action OnFinished;
@@ -90,6 +94,12 @@ public class CinematicSlot : MonoBehaviour
         IsPlaying = true;
         bool finished = false;
         bool skipped = false;
+
+        // Detener el motor al comenzar la cinemática
+        if (strollerAudio != null)
+        {
+             strollerAudio.DetenerMotor();
+        }
 
         if (root != null) root.SetActive(true);
         if (skipHint != null) skipHint.SetActive(allowSkip);
