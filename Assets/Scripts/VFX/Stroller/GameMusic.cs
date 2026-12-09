@@ -6,7 +6,6 @@ using UnityEngine.Audio;
 /// Música de fondo de la partida.
 ///   - Empieza justo cuando termina la cinemática de inicio (si no hay cinemática, al cargar la escena).
 ///   - Se corta (con fundido) cuando empieza la cinemática de victoria, o al ganar o perder si no hay cinemática.
-/// Ponlo en un objeto de la escena de la carrera. Crea su propio AudioSource.
 /// </summary>
 [DisallowMultipleComponent]
 public class GameMusic : MonoBehaviour
