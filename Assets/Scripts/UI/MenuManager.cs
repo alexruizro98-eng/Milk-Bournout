@@ -5,6 +5,6 @@ public class MenuManager : MonoBehaviour
 {
   public void PlayGame()
     {
-        SceneManager.LoadScene("Gameplay_sprint2");
+        SceneManager.LoadScene("Sprint_3 1");
     }
 }
