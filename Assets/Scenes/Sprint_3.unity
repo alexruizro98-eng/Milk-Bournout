@@ -46516,7 +46516,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce59d6a8d10801f499b55e436df44501, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitStopOnBabyLost
-  passengers: {fileID: 0}
+  passengers: {fileID: 8908849310024924707}
   baseDuration: 0.06
   extraPerBaby: 0.01
   maxDuration: 0.1
@@ -46678,10 +46678,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1e7cab0065f6b348a9e2466531ed72d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrollerAudio
-  controller: {fileID: 0}
-  passengers: {fileID: 0}
+  controller: {fileID: 8908849310024924711}
+  passengers: {fileID: 8908849310024924707}
   rescueTimer: {fileID: 0}
-  followCamera: {fileID: 0}
+  followCamera: {fileID: 5462018203256260576}
   engineLoop: {fileID: 0}
   minPitch: 0.8
   maxPitch: 1.8
@@ -46705,7 +46705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be89ad07d868aca46b44808f2e3246d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrollerEffects
-  controller: {fileID: 0}
+  controller: {fileID: 8908849310024924711}
   emitPoints: []
   fallbackOffset: {x: 0.4, y: 0.1, z: -0.6}
   particleMaterial: {fileID: 0}
