@@ -1016,15 +1016,6 @@ MonoBehaviour:
   definition: {fileID: 11400000, guid: b93742eefd767dd48a8ec897d28447aa, type: 2}
   boardHopHeight: 1
   ejectedSpin: 3
-  respawnAtOrigin: 1
-  fallResetDistance: 40
-  visual: {fileID: 0}
-  boardStretch: 0.3
-  boardLandSquash: 0.35
-  ejectStretch: 0.45
-  impactSquashMax: 0.4
-  springTime: 0.55
-  springBounces: 2.5
 --- !u!135 &49534786
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1240,6 +1231,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverManager
   rescueTimer: {fileID: 59243364}
+  countdownTimer: {fileID: 1889197426938428295}
+  gameOverPanel: {fileID: 1410474321443193271}
   disableOnDefeat:
   - {fileID: 1659903251392294145}
 --- !u!114 &59243364
@@ -22745,15 +22738,6 @@ MonoBehaviour:
   definition: {fileID: 11400000, guid: b93742eefd767dd48a8ec897d28447aa, type: 2}
   boardHopHeight: 1
   ejectedSpin: 3
-  respawnAtOrigin: 1
-  fallResetDistance: 40
-  visual: {fileID: 0}
-  boardStretch: 0.3
-  boardLandSquash: 0.35
-  ejectStretch: 0.45
-  impactSquashMax: 0.4
-  springTime: 0.55
-  springBounces: 2.5
 --- !u!135 &1281580062
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -23569,7 +23553,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BabyBadPickup
   timePenalty: 30
+<<<<<<< HEAD
   race: {fileID: 0}
+=======
+  countdownTimer: {fileID: 1889197426938428295}
+>>>>>>> parent of da28ba6 (Added Obstacles)
   respawnTime: 5
 --- !u!4 &1309073152 stripped
 Transform:
@@ -24025,7 +24013,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BabyBadPickup
   timePenalty: 60
+<<<<<<< HEAD
   race: {fileID: 0}
+=======
+  countdownTimer: {fileID: 1889197426938428295}
+>>>>>>> parent of da28ba6 (Added Obstacles)
   respawnTime: 5
 --- !u!136 &1325535462
 CapsuleCollider:
@@ -29954,15 +29946,6 @@ MonoBehaviour:
   definition: {fileID: 11400000, guid: b93742eefd767dd48a8ec897d28447aa, type: 2}
   boardHopHeight: 1
   ejectedSpin: 3
-  respawnAtOrigin: 1
-  fallResetDistance: 40
-  visual: {fileID: 0}
-  boardStretch: 0.3
-  boardLandSquash: 0.35
-  ejectStretch: 0.45
-  impactSquashMax: 0.4
-  springTime: 0.55
-  springBounces: 2.5
 --- !u!135 &1643521188
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -31240,15 +31223,6 @@ MonoBehaviour:
   definition: {fileID: 11400000, guid: b93742eefd767dd48a8ec897d28447aa, type: 2}
   boardHopHeight: 1
   ejectedSpin: 3
-  respawnAtOrigin: 1
-  fallResetDistance: 40
-  visual: {fileID: 0}
-  boardStretch: 0.3
-  boardLandSquash: 0.35
-  ejectStretch: 0.45
-  impactSquashMax: 0.4
-  springTime: 0.55
-  springBounces: 2.5
 --- !u!135 &1714931091
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -31821,7 +31795,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BabyBadPickup
   timePenalty: 30
+<<<<<<< HEAD
   race: {fileID: 0}
+=======
+  countdownTimer: {fileID: 1889197426938428295}
+>>>>>>> parent of da28ba6 (Added Obstacles)
   respawnTime: 5
 --- !u!4 &1731803344 stripped
 Transform:
@@ -35381,7 +35359,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BabyBadPickup
   timePenalty: 60
+<<<<<<< HEAD
   race: {fileID: 0}
+=======
+  countdownTimer: {fileID: 1889197426938428295}
+>>>>>>> parent of da28ba6 (Added Obstacles)
   respawnTime: 5
 --- !u!4 &1907619602 stripped
 Transform:
@@ -39664,7 +39646,6 @@ MonoBehaviour:
   stuckSpeed: 0.5
   stuckTime: 3
   fallDistance: 20
-  lapTracker: {fileID: 0}
 --- !u!4 &2273115849217290413
 Transform:
   m_ObjectHideFlags: 0
@@ -40906,11 +40887,6 @@ MonoBehaviour:
   positionSmoothing: 8
   tiltSmoothing: 4
   headingSmoothing: 6
-  controller: {fileID: 0}
-  speedFovBoost: 8
-  turboFovBoost: 14
-  fovSmoothing: 6
-  fullSpeed: 18
 --- !u!33 &5481191892561485676
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -42738,7 +42714,6 @@ MonoBehaviour:
   imagenCountdown: {fileID: 685185156960904349}
   duracionNumero: 1
   controlJugador: {fileID: 1659903251392294145}
-  pauseMenu: {fileID: 0}
   "tama\xF1oInicia": {x: 850, y: 500}
   Numero3: {fileID: 21300000, guid: 4660dba30a63edd499f4b5dc229d3049, type: 3}
   Numero2: {fileID: 21300000, guid: 9283332e3266d26499940595246b8916, type: 3}
