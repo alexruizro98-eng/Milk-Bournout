@@ -128,7 +128,7 @@ public class CountdownManager : MonoBehaviour
         if (pauseMenu != null)
             pauseMenu.enabled = true;
 
-        Debug.Log("[Cuenta] Terminó: el jugador ya puede moverse.", this);
+       // Debug.Log("[Cuenta] Terminó: el jugador ya puede moverse.", this);
         OnCountdownFinished?.Invoke();
     }
 }

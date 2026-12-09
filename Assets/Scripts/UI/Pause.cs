@@ -53,4 +53,12 @@ public class Pause : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+   public void IrAlMenuPrincipal()
+    {
+        Time.timeScale = 1f;
+        estaPausado = false;
+
+        SceneManager.LoadScene("UI");
+    }
 }
