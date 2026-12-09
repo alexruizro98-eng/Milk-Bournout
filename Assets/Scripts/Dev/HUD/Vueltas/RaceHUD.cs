@@ -25,6 +25,8 @@ public class RaceHUD : MonoBehaviour
 
     [Header("Victoria")]
     [SerializeField] GameObject finishPanel;
+    [Tooltip("OPCIONAL. Cinemática de victoria: se reproduce al cruzar la meta y después aparece el panel. Sin contenido, el panel sale directo.")]
+    [SerializeField] CinematicSlot victoryCinematic;
     [Tooltip("Muestra tiempo total y mejor vuelta.")]
     [SerializeField] TMP_Text finishText;
 
@@ -46,7 +48,7 @@ public class RaceHUD : MonoBehaviour
     {
        // if (race == null) Debug.LogWarning($"{name}: falta 'Race' (el RaceManager): el reloj no se actualizará.", this);
        // if (timerText == null) Debug.LogWarning($"{name}: falta 'Timer Text': arrastra aquí el texto del reloj.", this);
-        //if (laps == null) Debug.LogWarning($"{name}: falta 'Laps' (el LapTracker): las vueltas no se actualizarán.", this);
+       // if (laps == null) Debug.LogWarning($"{name}: falta 'Laps' (el LapTracker): las vueltas no se actualizarán.", this);
        // if (lapText == null) Debug.LogWarning($"{name}: falta 'Lap Text': arrastra aquí el texto de vueltas.", this);
         if (finishPanel != null) finishPanel.SetActive(false);
         if (messageText != null) messageText.text = "";
@@ -85,6 +87,14 @@ public class RaceHUD : MonoBehaviour
     void ShowMissed(Checkpoint expected) { Message("¡Te saltaste un punto de control!", warningColor); }
 
     void ShowFinish()
+    {
+        if (victoryCinematic != null && victoryCinematic.HasContent)
+            victoryCinematic.Play(ShowFinishPanel);
+        else
+            ShowFinishPanel();
+    }
+
+    void ShowFinishPanel()
     {
         if (finishPanel != null) finishPanel.SetActive(true);
         if (finishText != null)
