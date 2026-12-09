@@ -22406,6 +22406,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18889ce1df65941f2a2cf64df523ed55, type: 3}
+--- !u!114 &1875074870 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3550933050141210240, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+  m_PrefabInstance: {fileID: 4250860497352184580}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dd689ab64875f246a6cc0f0685c3561, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StrollerController
+--- !u!4 &1875074871 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+  m_PrefabInstance: {fileID: 4250860497352184580}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1875607033
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25860,6 +25876,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5762771744505418907, guid: 34e5c87563e0149469a47aba74206aad, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7022555225122788702, guid: 34e5c87563e0149469a47aba74206aad, type: 3}
       propertyPath: m_LocalPosition.x
       value: -166.94695
@@ -25926,6 +25946,67 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResultsScreen
   panel: {fileID: 1410474321443193271}
+--- !u!1001 &4250860497352184580
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8384835158696624086, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_Name
+      value: CarritoYBebe
+      objectReference: {fileID: 0}
+    - target: {fileID: 8384835158696624086, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -168.56819
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.6112393
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -109.420586
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.62484765
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7807467
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -257.342
+      objectReference: {fileID: 0}
+    - target: {fileID: 9157853833133630828, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e3830e11bfd799449a190f7ab931253a, type: 3}
 --- !u!1001 &5028539236506085801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26076,13 +26157,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51d80e4873d930d4a9ab40dc84df0aac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
-  target: {fileID: 1269957795051977050}
+  target: {fileID: 1875074871}
   offset: {x: 0, y: 3.5, z: -8}
   lookHeight: 1
   positionSmoothing: 8
   tiltSmoothing: 4
   headingSmoothing: 6
-  controller: {fileID: 1659903251392294145}
+  controller: {fileID: 1875074870}
   speedFovBoost: 8
   turboFovBoost: 14
   fovSmoothing: 6
@@ -26558,3 +26639,4 @@ SceneRoots:
   - {fileID: 5028750104069977269}
   - {fileID: 5772790505866027148}
   - {fileID: 8796351290526063073}
+  - {fileID: 4250860497352184580}
