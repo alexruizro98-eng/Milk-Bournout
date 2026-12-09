@@ -27,7 +27,7 @@ public class DiaperHazard : MonoBehaviour
     [Header("Feedback")]
     [SerializeField] private float cameraShake = 0.25f;
     [SerializeField] private AudioClip slipSound;
-    [SerializeField, Range(0f, 1f)] private float slipVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float slipVolume = 0.9f;
 
     private Collider hazardCollider;
     private Renderer[] renderers;
