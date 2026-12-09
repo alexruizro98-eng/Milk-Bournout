@@ -2,10 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Lleva la cuenta de los bebés a bordo de la carriola: los sube a los asientos
-// y los expulsa cuando algo (choque, loop...) llama a Dislodge().
-// Va en el objeto raíz de la carriola. No sabe nada de cómo se maneja.
-
+/// <summary>
+/// Lleva la cuenta de los bebés a bordo de la carriola: los sube a los asientos
+/// y los expulsa cuando algo (choque, loop...) llama a Dislodge().
+/// Va en el objeto raíz de la carriola. No sabe nada de cómo se maneja.
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class StrollerPassengers : MonoBehaviour
 {
@@ -34,11 +35,11 @@ public class StrollerPassengers : MonoBehaviour
     Collider[] strollerColliders;
     float invulnerableUntil;
 
-    //Un bebé se subió a bordo.
+    /// <summary>Un bebé se subió a bordo.</summary>
     public event Action<Baby> OnBabyAdded;
-    //Un bebé salió expulsado.
+    /// <summary>Un bebé salió expulsado.</summary>
     public event Action<Baby> OnBabyLost;
-    //Cambió la cantidad de bebés a bordo (parámetro: cuántos hay ahora)
+    /// <summary>Cambió la cantidad de bebés a bordo (parámetro: cuántos hay ahora).</summary>
     public event Action<int> OnCountChanged;
 
     public int Capacity => riders.Length;
@@ -68,7 +69,7 @@ public class StrollerPassengers : MonoBehaviour
         strollerColliders = colliders.ToArray();
     }
 
-    //Intenta subir un bebé a un asiento libre. Devuelve false si no se pudo.
+    /// <summary>Intenta subir un bebé a un asiento libre. Devuelve false si no se pudo.</summary>
     public bool TryBoard(Baby baby)
     {
         if (baby == null || !baby.CanBePickedUp) return false;
@@ -84,11 +85,11 @@ public class StrollerPassengers : MonoBehaviour
         return true;
     }
 
-   
-    // Expulsa hasta 'count' bebés (el último en subir sale primero).
-    // 'direction' es hacia dónde salen disparados (ej. la dirección del golpe); si es cero, salen de lado al azar.
-    // Devuelve cuántos salieron. Tras perder alguno hay unos segundos de invulnerabilidad.
-
+    /// <summary>
+    /// Expulsa hasta 'count' bebés (el último en subir sale primero).
+    /// 'direction' es hacia dónde salen disparados (ej. la dirección del golpe); si es cero, salen de lado al azar.
+    /// Devuelve cuántos salieron. Tras perder alguno hay unos segundos de invulnerabilidad.
+    /// </summary>
     public int Dislodge(int count, Vector3 direction)
     {
         if (count <= 0 || Time.time < invulnerableUntil) return 0;
