@@ -6,6 +6,7 @@ using UnityEngine;
 /// Mientras la carriola está dentro, la HUD muestra "¡LOOP en N m!" y la barra de velocidad con el mínimo.
 /// BoxCollider: Is Trigger, largo en Z ≈ 50–60 m, ancho = ancho de la pista.
 /// </summary>
+
 [RequireComponent(typeof(BoxCollider))]
 public class LoopWarningZone : MonoBehaviour
 {
@@ -16,12 +17,12 @@ public class LoopWarningZone : MonoBehaviour
 
     int inside; // colliders de la carriola dentro (tiene varios)
 
-    /// <summary>La zona en la que está ahora la carriola (null si en ninguna).</summary>
+    //La zona en la que está ahora la carriola (null si en ninguna).
     public static LoopWarningZone Active { get; private set; }
 
     public float RequiredSpeed => requiredSpeed;
 
-    /// <summary>Metros hasta la entrada del loop, medidos a lo largo de la zona (nunca negativo).</summary>
+    //Metros hasta la entrada del loop, medidos a lo largo de la zona (nunca negativo).
     public float DistanceTo(Vector3 position)
     {
         if (loopEntry == null) return 0f;

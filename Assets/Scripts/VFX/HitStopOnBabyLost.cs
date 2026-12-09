@@ -2,7 +2,6 @@ using UnityEngine;
 
 /// <summary>
 /// Pausa breve (hit-stop) cuando la carriola pierde bebés. Si salen varios a la vez, dura un poco más.
-/// Ponlo en la carriola y arrastra StrollerPassengers (si está en el mismo objeto se busca solo).
 /// </summary>
 public class HitStopOnBabyLost : MonoBehaviour
 {

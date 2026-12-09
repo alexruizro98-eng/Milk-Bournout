@@ -5,8 +5,6 @@ using UnityEngine;
 
 /// <summary>
 /// UI de la carrera: reloj, vuelta actual, avisos ("+10 s", "te saltaste un punto") y pantalla de victoria.
-/// Si ya tienes un texto con el reloj 5:00, arrástralo a "timerText" y quita el script que lo escribía.
-/// Ponlo en el Canvas.
 /// </summary>
 public class RaceHUD : MonoBehaviour
 {
@@ -46,10 +44,10 @@ public class RaceHUD : MonoBehaviour
 
     void Start()
     {
-        if (race == null) Debug.LogWarning($"{name}: falta 'Race' (el RaceManager): el reloj no se actualizará.", this);
-        if (timerText == null) Debug.LogWarning($"{name}: falta 'Timer Text': arrastra aquí el texto del reloj.", this);
-        if (laps == null) Debug.LogWarning($"{name}: falta 'Laps' (el LapTracker): las vueltas no se actualizarán.", this);
-        if (lapText == null) Debug.LogWarning($"{name}: falta 'Lap Text': arrastra aquí el texto de vueltas.", this);
+       // if (race == null) Debug.LogWarning($"{name}: falta 'Race' (el RaceManager): el reloj no se actualizará.", this);
+       // if (timerText == null) Debug.LogWarning($"{name}: falta 'Timer Text': arrastra aquí el texto del reloj.", this);
+        //if (laps == null) Debug.LogWarning($"{name}: falta 'Laps' (el LapTracker): las vueltas no se actualizarán.", this);
+       // if (lapText == null) Debug.LogWarning($"{name}: falta 'Lap Text': arrastra aquí el texto de vueltas.", this);
         if (finishPanel != null) finishPanel.SetActive(false);
         if (messageText != null) messageText.text = "";
     }

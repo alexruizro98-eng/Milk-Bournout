@@ -5,7 +5,6 @@ using UnityEngine;
 /// Marcador en pantalla del bebé recogible más cercano.
 /// Si está a la vista, el icono flota sobre él; si no, se pega al borde y apunta hacia él.
 /// En el rescate (cuenta de 10 s) se muestra siempre y más grande.
-/// Ponlo en el Canvas. "marker" es un objeto UI (flecha/icono) con anchors y pivote al centro.
 /// </summary>
 public class BabyIndicator : MonoBehaviour
 {

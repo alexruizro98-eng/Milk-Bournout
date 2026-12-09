@@ -1,12 +1,10 @@
 using UnityEngine;
 
 /// <summary>
-/// Efectos visuales de la carriola, creados por código (no necesitas partículas hechas a mano):
+/// Efectos visuales de la carriola, creados por código:
 ///   - Polvo en las ruedas traseras: más cuanto más rápido, solo en el suelo.
 ///   - Chispas al derrapar.
 ///   - Estela en las ruedas traseras al derrapar y con turbo.
-/// Ponlo en la carriola. Arrastra el controller y, si quieres, los puntos de las ruedas traseras
-/// (si los dejas vacíos usa dos puntos detrás de la carriola).
 /// </summary>
 public class StrollerEffects : MonoBehaviour
 {

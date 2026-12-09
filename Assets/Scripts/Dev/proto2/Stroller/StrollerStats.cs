@@ -47,9 +47,9 @@ public class StrollerStats : ScriptableObject
     [Tooltip("Giro maximo durante el derrape, cuando el jugador gira A FAVOR de la curva.")]
     public float driftMaxSteer = 1.3f;
 
-    [Header("Salto")]
-    [Tooltip("Velocidad vertical inicial del salto (m/s).")]
-    public float jumpVelocity = 9f;
+   // [Header("Salto")]
+    //[Tooltip("Velocidad vertical inicial del salto (m/s).")]
+   // public float jumpVelocity = 9f;
 
     [Tooltip("Gravedad extra en el aire (1 = normal). Mas alto = salto más seco y menos flotante.")]
     public float gravityMultiplier = 2f;

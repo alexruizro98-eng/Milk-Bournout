@@ -2,7 +2,6 @@ using UnityEngine;
 
 /// <summary>
 /// Sonido y sacudida por eventos. Todo es opcional: los clips vacíos simplemente no suenan.
-/// Ponlo en la carriola. Necesita 2 AudioSource (se crean solos si faltan).
 /// </summary>
 public class StrollerAudio : MonoBehaviour
 {

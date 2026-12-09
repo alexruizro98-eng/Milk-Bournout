@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Cámara que sigue a la carriola por detrás y se inclina con ella,
-/// así en un loop la cámara también da la vuelta. Ponla en la Main Camera.
+/// así en un loop la cámara también da la vuelta.
 /// </summary>
 public class FollowCamera : MonoBehaviour
 {
@@ -21,7 +21,7 @@ public class FollowCamera : MonoBehaviour
     [Tooltip("Qué tan rápido la cámara acompaña hacia dónde mira la carriola.")]
     [SerializeField] float headingSmoothing = 6f;
 
-    [Header("Sensación de velocidad (opcional)")]
+    [Header("Sensación de velocidad")]
     [SerializeField] StrollerController controller;
     [Tooltip("FOV extra al ir a velocidad máxima.")]
     [SerializeField] float speedFovBoost = 8f;
@@ -36,7 +36,7 @@ public class FollowCamera : MonoBehaviour
     float shake;           // intensidad actual (m)
     float shakeDecay = 6f;
 
-    /// <summary>Sacude la cámara (m). Llámalo al chocar o perder un bebé.</summary>
+    //Sacude la cámara (m). Llámado al chocar o perder un bebé.
     public void AddShake(float amount) { shake = Mathf.Max(shake, amount); }
 
     Vector3 smoothedUp = Vector3.up;

@@ -31,7 +31,7 @@ public class PlayerInput : MonoBehaviour, IStrollerInput
         Steer = Axis(kb.aKey.isPressed || kb.leftArrowKey.isPressed,
                      kb.dKey.isPressed || kb.rightArrowKey.isPressed);
 
-        Jump = kb.spaceKey.isPressed;
+        //Jump = kb.spaceKey.isPressed;
         Drift = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
         Turbo = kb.qKey.isPressed;
         Respawn = kb.rKey.isPressed;
@@ -46,7 +46,7 @@ public class PlayerInput : MonoBehaviour, IStrollerInput
     {
         Steer = 0f;
         Throttle = 0f;
-        Jump = false;
+        //Jump = false;
         Drift = false;
         Turbo = false;
         Respawn = false;

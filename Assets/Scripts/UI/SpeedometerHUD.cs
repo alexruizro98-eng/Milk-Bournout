@@ -7,8 +7,6 @@ using UnityEngine.UI;
 /// Velocímetro de aguja. Siempre visible; dentro de una LoopWarningZone muestra además una cuña roja
 /// con la velocidad mínima para el loop (parpadea si vas por debajo y estás cerca de la entrada).
 /// La aguja se vuelve naranja al superar la velocidad máxima normal (zona de turbo) y verde al alcanzar el mínimo del loop.
-/// Reemplaza a la barra de velocidad de LoopWarningHUD (puedes borrar esa barra).
-/// Funciona con cualquier arte: calibra Zero Angle / Max Angle con la sección 'Calibración'.
 /// </summary>
 public class SpeedometerHUD : MonoBehaviour
 {
