@@ -65,7 +65,7 @@ public class RaceHUD : MonoBehaviour
         }
 
         if (laps != null && lapText != null)
-            lapText.text = string.Format(CultureInfo.InvariantCulture, "Vuelta {0}/{1}", Mathf.Min(laps.CurrentLap, laps.TotalLaps), laps.TotalLaps);
+            lapText.text = string.Format(CultureInfo.InvariantCulture, "VUELTA {0}/{1}", Mathf.Min(laps.CurrentLap, laps.TotalLaps), laps.TotalLaps);
     }
 
     void ShowBonus(float seconds)
