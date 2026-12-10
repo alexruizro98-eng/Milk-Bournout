@@ -17353,15 +17353,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalScale.x
-      value: 50
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalScale.y
-      value: 50
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalScale.z
-      value: 50
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19744,19 +19744,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalScale.x
-      value: 50
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalScale.y
-      value: 50
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalScale.z
-      value: 50
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -137.49
+      value: -137.3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalPosition.y
@@ -30046,12 +30046,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faece633b28943345a886d15ebcc5459, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChasingObstacle
-  detectionRadius: 15
+  detectionRadius: 18
   onlyWhenApproaching: 1
   stroller: {fileID: 8908849310024924711}
   warningTime: 0.5
   warningShake: 0.08
-  lungeSpeed: 16
+  lungeSpeed: 25
   lungeAcceleration: 40
   leadTime: 0.5
   homingTurnSpeed: 40
@@ -30508,19 +30508,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalScale.x
-      value: 50
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalScale.y
-      value: 50
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalScale.z
-      value: 50
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 57.57907
+      value: 57.612
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 857201a66391e3044916ce2fcd5876ee, type: 3}
       propertyPath: m_LocalPosition.y
@@ -31013,10 +31013,10 @@ MonoBehaviour:
   detectionRadius: 20
   onlyWhenApproaching: 1
   stroller: {fileID: 8908849310024924711}
-  warningTime: 0.5
+  warningTime: 0.3
   warningShake: 0.08
-  lungeSpeed: 60
-  lungeAcceleration: 40
+  lungeSpeed: 40
+  lungeAcceleration: 30
   leadTime: 0.5
   homingTurnSpeed: 40
   maxTravel: 14
@@ -31025,7 +31025,7 @@ MonoBehaviour:
   stopOnHit: 1
   holdTime: 1
   returnHome: 1
-  returnSpeed: 6
+  returnSpeed: 20
   rearm: 1
   rearmDelay: 1
   cameraShakeOnHit: 0.3
@@ -36371,7 +36371,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faece633b28943345a886d15ebcc5459, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChasingObstacle
-  detectionRadius: 15
+  detectionRadius: 18
   onlyWhenApproaching: 1
   stroller: {fileID: 8908849310024924711}
   warningTime: 0.5
@@ -41764,7 +41764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faece633b28943345a886d15ebcc5459, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChasingObstacle
-  detectionRadius: 15
+  detectionRadius: 18
   onlyWhenApproaching: 1
   stroller: {fileID: 8908849310024924711}
   warningTime: 0.5
